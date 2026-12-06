@@ -56,7 +56,7 @@ async function csrfToken(env: Env, user: AdminIdentity): Promise<string> {
       }),
     ),
   );
-  return `${payload}.${await hmac(env.CSRF_SECRET, `WEKIT-CSRF-V1\n${env.ADMIN_ORIGIN}\n${env.ACCESS_AUDIENCE}\n${payload}`)}`;
+  return `${payload}.${await hmac(env.CSRF_SECRET, `WKWT-CSRF-V1\n${env.ADMIN_ORIGIN}\n${env.ACCESS_AUDIENCE}\n${payload}`)}`;
 }
 async function checkCsrf(
   env: Env,
@@ -65,7 +65,7 @@ async function checkCsrf(
 ): Promise<void> {
   if (req.headers.get("origin") !== env.ADMIN_ORIGIN)
     fail(403, "CSRF_ORIGIN", "请求来源无效");
-  const token = req.headers.get("x-wekit-csrf-token");
+  const token = req.headers.get("x-wkwt-csrf-token");
   if (!token || token.length > 1024)
     fail(403, "CSRF_REQUIRED", "需要 CSRF token");
   const parts = token.split(".");
@@ -73,7 +73,7 @@ async function checkCsrf(
     parts.length !== 2 ||
     !(await verifyHmac(
       env.CSRF_SECRET,
-      `WEKIT-CSRF-V1\n${env.ADMIN_ORIGIN}\n${env.ACCESS_AUDIENCE}\n${parts[0]}`,
+      `WKWT-CSRF-V1\n${env.ADMIN_ORIGIN}\n${env.ACCESS_AUDIENCE}\n${parts[0]}`,
       parts[1]!,
     ))
   )

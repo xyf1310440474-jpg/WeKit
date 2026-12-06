@@ -6,8 +6,8 @@ plugins {
     id("com.android.library")
 }
 
-group = "dev.ujhhgtg.wekit"
-version = providers.gradleProperty("wekitPythonApiVersion")
+group = "com.wkwt.app"
+version = providers.gradleProperty("wkwtPythonApiVersion")
     .orElse("1.0.0").get()
 
 java {
@@ -23,7 +23,7 @@ kotlin {
 }
 
 configure<LibraryExtension> {
-    namespace = "dev.ujhhgtg.wekit.python.api"
+    namespace = "com.wkwt.app.python.api"
 
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()

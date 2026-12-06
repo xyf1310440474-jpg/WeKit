@@ -124,7 +124,7 @@ export function normalizeCode(value: string): string {
   return code;
 }
 export const codeAad = (session: string, expiry: number) =>
-  `WEKIT-BINDING-CODE-V1\n${session}\n${expiry}\n`;
+  `WKWT-BINDING-CODE-V1\n${session}\n${expiry}\n`;
 export async function register(env: Env, req: Request): Promise<Response> {
   const { value: v, raw } = await body(
     req,
@@ -264,7 +264,7 @@ export async function register(env: Env, req: Request): Promise<Response> {
     code = newCode(),
     codeHash = await hmac(
       env.BIND_CODE_PEPPER,
-      `WEKIT-BINDING-CODE-V1\n${code}`,
+      `WKWT-BINDING-CODE-V1\n${code}`,
     ),
     wrapped = await wrap(env, utf8(code), codeAad(sessionId, expiresAt));
   let proofGate: string;

@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 
-REPOSITORY = "Xposed-Modules-Repo/dev.ujhhgtg.wekit"
+REPOSITORY = "Xposed-Modules-Repo/com.wkwt.app"
 API = f"repos/{REPOSITORY}"
 APK_NAME = "app-release.apk"
 
@@ -153,9 +153,9 @@ def main():
         tools = max(stable, key=lambda p: tuple(map(int, p.name.split("."))))
     apk = args.apk.resolve()
     tag, version, min_sdk, digest = inspect_apk(apk, args.commit, tools)
-    marker = f"<!-- wekit-build:{args.commit}:{digest} -->"
+    marker = f"<!-- wkwt-build:{args.commit}:{digest} -->"
     notes = args.notes_file.read_text().strip()
-    body = f"""WeKit CI 构建 · LSPosed
+    body = f"""wkwt CI 构建 · LSPosed
 
 版本：`{tag}`
 
@@ -168,8 +168,8 @@ def main():
 - 本发布仅提供 `app-release.apk`，适用于 LSPosed。
 - APK 最低 Android SDK：{min_sdk}；架构：ARM64。
 - 安装后在 LSPosed 中启用模块并勾选微信，完全结束并重启微信。
-- 设置入口：微信「我 → 设置 → WeKit 设置」。
-- [兼容范围与使用说明](https://docs.wekit.ujhhgtg.dev/getting-started)
+- 设置入口：微信「我 → 设置 → wkwt 设置」。
+- [兼容范围与使用说明](https://docs.wkwt.ujhhgtg.dev/getting-started)
 
 ### 校验
 

@@ -1,1 +1,1 @@
-group = "dev.ujhhgtg.wekit.python.runtime"
+group = "com.wkwt.app.python.runtime"

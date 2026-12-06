@@ -36,7 +36,7 @@ export async function endpoint(
   handler: () => Promise<Response>,
   env?: { DB: D1Database; PSEUDO_IPV4_MODE?: string },
 ): Promise<Response> {
-  const transform = request.headers.get("x-wekit-body-transform") === "WKX1";
+  const transform = request.headers.get("x-wkwt-body-transform") === "WKX1";
   const wireResponse = async (response: Response): Promise<Response> => {
     if (
       !transform ||
@@ -45,7 +45,7 @@ export async function endpoint(
       return response;
     const encoded = encodeBody(new Uint8Array(await response.arrayBuffer()));
     const headers = new Headers(response.headers);
-    headers.set("X-WeKit-Body-Transform", "WKX1");
+    headers.set("X-wkwt-Body-Transform", "WKX1");
     headers.set("Content-Length", String(encoded.byteLength));
     return new Response(encoded, {
       status: response.status,
@@ -64,7 +64,7 @@ export async function endpoint(
           type: e instanceof Error ? e.name : "unknown",
         }),
       );
-    const requestId = request.headers.get("x-wekit-request-id");
+    const requestId = request.headers.get("x-wkwt-request-id");
     if (
       env &&
       known &&
@@ -250,7 +250,7 @@ export async function body<T>(
     fail(415, "CONTENT_TYPE", "使用 application/json");
   const wire = await bytes(req, maximum + 4);
   let raw: Uint8Array<ArrayBuffer>;
-  if (req.headers.get("x-wekit-body-transform") === "WKX1") {
+  if (req.headers.get("x-wkwt-body-transform") === "WKX1") {
     try {
       // decodeBody always returns a fresh ArrayBuffer-backed array; the
       // workers-types generic default only widens it, so no copy is needed.

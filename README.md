@@ -1,58 +1,37 @@
-# WeKit
+# wkwt
 
-适用于微信的增强模块，支持 Xposed 和 Zygisk 两种加载方式。
+基于上游开源项目 dev 分支 `af7a994f` 的本地定制版微信增强模块，Zygisk 加载。
 
-<img alt="fabric" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/fabric_vector.svg"> <img alt="forge" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/unsupported/forge_vector.svg">
+## 特性
 
-<a href="https://ifdian.net/a/ujhhgtg"><img alt="buymeacoffee-plural" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/buymeacoffee-plural_vector.svg"></a>
-<a href="https://docs.wekit.ujhhgtg.dev"><img alt="文档" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/documentation/gitbook_vector.svg"></a>
+- 包名 `com.wkwt.app`，模块 id `wkwt_zygisk`，显示名 wkwt
+- 功能白名单：聊天（8 项）/ 朋友圈 / 界面美化（全部）/ 个人资料，另加 API 基础设施
+- 编译期裁剪：被裁功能不进 `FeaturesProvider`，R8 按可达性自动删除，依赖闭包补齐
+- 本地内嵌 payload（`local` 变体）：完全离线，不访问授权服务器
+- 自备签名证书：so 内校验证书 SHA256 与包名，证书与 keystore 一致
 
-## 文档
+## 构建
 
-请参阅 [文档](https://docs.wekit.ujhhgtg.dev) 以使用本模块。
+云编译：`.github/workflows/wkwt-build.yml`（`workflow_dispatch`），产物 artifact `wkwt`，即 `bootstrap-local-release.apk`，改后缀 `.zip` 直接刷入。
 
-- [🚀 快速开始](https://docs.wekit.ujhhgtg.dev/getting-started)
-- [📥 安装指南](https://docs.wekit.ujhhgtg.dev/installation)
-- [🧩 Zygisk 模式](https://docs.wekit.ujhhgtg.dev/zygisk)
-- [⚙️ 配置指南](https://docs.wekit.ujhhgtg.dev/configuration)
-- [❓ 常见问题](https://docs.wekit.ujhhgtg.dev/faq)
-- [🛠 开发指南](https://docs.wekit.ujhhgtg.dev/development)
+本地构建依赖：JDK 21、Rust `nightly-2026-09-13` + `aarch64-linux-android`、NDK `30.0.16248370`、uv `0.12.8`。
 
-## 翻译 / Translation
+```sh
+./x bootstrap build --local --release
+```
 
-[![Translation status](https://hosted.weblate.org/widget/wekit/wekit/svg-badge.svg)](https://hosted.weblate.org/projects/wekit/wekit/)
+产物：`bootstrap/build/outputs/apk/local/bootstrap-local-release.apk`
 
-欢迎通过 [Hosted Weblate](https://hosted.weblate.org/projects/wekit/wekit/) 参与简体中文和
-繁体中文翻译。贡献流程、术语和本地校验说明见[翻译贡献指南](docs/translations/index.md)。
+## 刷入
 
-## 联系
+KernelSU / Magisk 模块刷入：
 
-[Telegram 超级群组](https://t.me/+7j5dJ6g16B43OWVl)
+```sh
+ksud module install wkwt.zip
+```
 
-[爱发电](https://ifdian.net/a/ujhhgtg)
+Zygisk 原生库更新后需重启设备加载。
 
-## 致谢
+## 许可
 
-[WeKit 上游](https://github.com/cwuom/WeKit)
-
-[WAuxiliary](https://github.com/HdShare/WAuxiliary_Public)
-
-[NewMiko](https://github.com/dartcv/NewMiko/blob/archives/)
-
-[QAuxiliary](https://github.com/cinit/QAuxiliary)
-
-[FingerprintPay](https://github.com/eritpchy/FingerprintPay)
-
-[WADN](https://github.com/Ujhhgtg/wauxv_deobf_new) [WAD](https://github.com/Ujhhgtg/wauxv_deobf)
-
-*^^^ 如果你需要一些我尚未从 WAuxiliary ~~抄袭~~提取的功能, 你可以自行从此处移植; 欢迎 PR!*
-
-[FunBox](https://github.com/Ujhhgtg/funbox_deobf)
-
-[I-Am-Pad](https://github.com/Houvven/I-Am-Pad)
-
----
-
-<p align="center">
-  <img src="https://github.com/Coopydood/ultimate-macOS-KVM/assets/39441479/39d78d4b-8ce8-44f4-bba7-fefdbf2f80db" width="10%"> </img>
-</p>
+基于上游开源项目的 dev 分支修改，沿用 GPL-3.0 许可；原始项目见 GitHub `Ujhhgtg` 账号下的同名仓库。

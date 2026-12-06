@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">WeKit</string>
+    <string name="app_name" translatable="false">wkwt</string>
     <string name="app_description">WeChat, now with superpowers\nUjhhgtg@github</string>
     <string name="res_inject_success" translatable="false">Resources injection success</string>
     <string name="dialog_cancel">Cancel</string>
@@ -9,10 +9,10 @@
     <string name="accessibility_overflow_menu">More options</string>
     <string name="brand_github" translatable="false">GitHub</string>
     <string name="brand_telegram" translatable="false">Telegram</string>
-    <string name="module_app_sticker_import_invalid_caller">This action can only be started from the WeKit panel inside WeChat.</string>
+    <string name="module_app_sticker_import_invalid_caller">This action can only be started from the wkwt panel inside WeChat.</string>
     <string name="manager_launch_opening_title">Opening framework manager…</string>
     <string name="manager_launch_failed_title">Unable to open manager</string>
-    <string name="manager_launch_invalid_caller">This action can only be started from the WeKit panel inside WeChat.</string>
+    <string name="manager_launch_invalid_caller">This action can only be started from the wkwt panel inside WeChat.</string>
     <string name="manager_launch_root_required">Root access is required to open the LSPosed or Vector manager.</string>
     <string name="manager_launch_failed_message">Both supported manager launch methods failed.</string>
     <string name="module_app_activation_active">Activated</string>
@@ -53,7 +53,7 @@
     <string name="noncompose_bsh_empty_result">Error: the decompiled result is empty.</string>
     <string name="noncompose_bsh_error">Error: %1$s</string>
     <string name="noncompose_bsh_selection_cancelled">File selection cancelled.</string>
-    <string name="telegram_root_permission_required">Grant root access to the WeKit module app.</string>
+    <string name="telegram_root_permission_required">Grant root access to the wkwt module app.</string>
     <string name="telegram_database_scan_failed">Failed to scan Telegram databases: %1$s</string>
     <string name="telegram_root_command_failed">The root command failed</string>
     <string name="telegram_database_not_found">No cache4.db was found. Make sure Telegram is signed in and has been opened at least once.</string>

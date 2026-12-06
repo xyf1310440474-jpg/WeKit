@@ -125,7 +125,7 @@ export async function webhook(req: Request, env: Env): Promise<Response> {
         await telegram(env, "sendMessage", {
           chat_id: chatId,
           text: approved
-            ? "已确认，请返回微信。\n\n如果 WeKit 对你有帮助，欢迎在 GitHub 为项目点个 Star：\nhttps://github.com/Ujhhgtg/WeKit\n\nConfirmed. Please return to WeChat.\n\nIf WeKit helps you, please star the project on GitHub:\nhttps://github.com/Ujhhgtg/WeKit"
+            ? "已确认，请返回微信。\n\n如果 wkwt 对你有帮助，欢迎在 GitHub 为项目点个 Star：\nhttps://github.com/Ujhhgtg/wkwt\n\nConfirmed. Please return to WeChat.\n\nIf wkwt helps you, please star the project on GitHub:\nhttps://github.com/Ujhhgtg/wkwt"
             : "确认已失效或已处理。\n\nThe confirmation has expired or was already processed.",
         });
       } catch {
@@ -163,7 +163,7 @@ export async function webhook(req: Request, env: Env): Promise<Response> {
       try {
         await telegram(env, "sendMessage", {
           chat_id: chatId,
-          text: "请发送微信中显示的 WeKit 12 位安装绑定码。\n\nPlease send the 12-character WeKit installation code shown in WeChat.",
+          text: "请发送微信中显示的 wkwt 12 位安装绑定码。\n\nPlease send the 12-character wkwt installation code shown in WeChat.",
         });
       } catch {
         console.error(
@@ -190,7 +190,7 @@ export async function webhook(req: Request, env: Env): Promise<Response> {
       try {
         await telegram(env, "sendMessage", {
           chat_id: chatId,
-          text: "绑定前请先加入 WeKit 唯一官方群组：\nhttps://t.me/+7j5dJ6g16B43OWVl\n\n除上述群组外，任何其他自称 WeKit 官方的频道和群组均非官方，属于假冒。官方无法确保其中分发的软件的安全性，建议退出这些频道和群组，并加入官方群组。\n\n入群后，请重新发送微信中显示的绑定码；如已过期，请先在微信中获取新的绑定码。\n\nBefore binding, please join the only official WeKit group:\nhttps://t.me/+7j5dJ6g16B43OWVl\n\nAny other channel or group claiming to be official is an impersonation. We cannot ensure the safety of software distributed there. Please leave those channels and groups and join the official group.\n\nAfter joining, resend the binding code shown in WeChat. If it has expired, obtain a new code in WeChat first.",
+          text: "绑定前请先加入 wkwt 唯一官方群组：\nhttps://t.me/+7j5dJ6g16B43OWVl\n\n除上述群组外，任何其他自称 wkwt 官方的频道和群组均非官方，属于假冒。官方无法确保其中分发的软件的安全性，建议退出这些频道和群组，并加入官方群组。\n\n入群后，请重新发送微信中显示的绑定码；如已过期，请先在微信中获取新的绑定码。\n\nBefore binding, please join the only official wkwt group:\nhttps://t.me/+7j5dJ6g16B43OWVl\n\nAny other channel or group claiming to be official is an impersonation. We cannot ensure the safety of software distributed there. Please leave those channels and groups and join the official group.\n\nAfter joining, resend the binding code shown in WeChat. If it has expired, obtain a new code in WeChat first.",
           reply_markup: {
             inline_keyboard: [
               [
@@ -215,7 +215,7 @@ export async function webhook(req: Request, env: Env): Promise<Response> {
   }
   const codeHash = await hmac(
       env.BIND_CODE_PEPPER,
-      `WEKIT-BINDING-CODE-V1\n${code}`,
+      `WKWT-BINDING-CODE-V1\n${code}`,
     ),
     confirmation = random(32);
   const results = await env.DB.batch([
@@ -273,7 +273,7 @@ export async function webhook(req: Request, env: Env): Promise<Response> {
     else
       await telegram(env, "sendMessage", {
         chat_id: chatId,
-        text: `确认绑定这次 WeKit 安装？\n公钥指纹：…${session.public_key_sha256.slice(-12)}\n\nConfirm this WeKit installation?\nPublic key fingerprint: …${session.public_key_sha256.slice(-12)}`,
+        text: `确认绑定这次 wkwt 安装？\n公钥指纹：…${session.public_key_sha256.slice(-12)}\n\nConfirm this wkwt installation?\nPublic key fingerprint: …${session.public_key_sha256.slice(-12)}`,
         reply_markup: {
           inline_keyboard: [
             [

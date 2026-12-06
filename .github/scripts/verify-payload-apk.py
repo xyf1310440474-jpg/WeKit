@@ -16,10 +16,10 @@ with zipfile.ZipFile(args.apk) as apk:
     assert 0 < args.apk.stat().st_size <= 128 * 1024 * 1024, "payload APK exceeds client limit"
     assert all(count == 1 for count in Counter(names).values()), "duplicate ZIP entry"
     assert apk.testzip() is None, "APK CRC failed"
-    for name in ("AndroidManifest.xml", "classes.dex", "resources.arsc", "lib/arm64-v8a/libwekit_native.so"):
+    for name in ("AndroidManifest.xml", "classes.dex", "resources.arsc", "lib/arm64-v8a/libwkwt_native.so"):
         assert apk.getinfo(name).file_size > 0, f"missing business content: {name}"
     assert not any(name.startswith("META-INF/xposed/") or name in ("module.prop", "customize.sh") for name in names), "public injection content in private APK"
-    assert not any(name.endswith(("/libwekit_zygisk.so", "/libwekit_loader.so", "/libinvoke_tool.so", "/libproot.so")) for name in names), "nonbusiness native in payload"
+    assert not any(name.endswith(("/libwkwt_zygisk.so", "/libwkwt_loader.so", "/libinvoke_tool.so", "/libproot.so")) for name in names), "nonbusiness native in payload"
     assert sum(entry.file_size for entry in apk.infolist()) <= 256 * 1024 * 1024, "expanded ZIP exceeds client limit"
     assert sum(entry.file_size for entry in apk.infolist() if re.fullmatch(r"classes(?:\d+)?\.dex", entry.filename)) <= 128 * 1024 * 1024, "expanded DEX exceeds client limit"
     assert sum(entry.file_size for entry in apk.infolist() if entry.filename.startswith("lib/") and entry.filename.endswith(".so")) <= 64 * 1024 * 1024, "native exceeds client limit"
@@ -38,14 +38,14 @@ with zipfile.ZipFile(args.apk) as apk:
     subprocess.run([str(tools / "apksigner"), "verify", str(args.apk)], check=True, stdout=subprocess.DEVNULL)
     subprocess.run([str(tools / "zipalign"), "-c", "-P", "16", "4", str(args.apk)], check=True, stdout=subprocess.DEVNULL)
     badging = subprocess.check_output([str(tools / "aapt2"), "dump", "badging", str(args.apk)], text=True)
-    assert re.search(r"^package: name='dev\.ujhhgtg\.wekit' ", badging, re.M), "wrong payload application ID"
+    assert re.search(r"^package: name='com\.wkwt\.app' ", badging, re.M), "wrong payload application ID"
     assert "minSdkVersion:'29'" in badging and "targetSdkVersion:'37'" in badging, "wrong payload SDK contract"
     resources = subprocess.check_output([str(tools / "aapt2"), "dump", "resources", str(args.apk)], text=True)
-    assert re.search(r"^Package name=dev\.ujhhgtg\.wekit id=69$", resources, re.M), "wrong payload resource package ID"
+    assert re.search(r"^Package name=com\.wkwt\.app id=69$", resources, re.M), "wrong payload resource package ID"
     definitions = dex_definitions(apk, tools)
     shared = ("Lkotlin/", "Ldev/ujhhgtg/reflekt/",
-              "Ldev/ujhhgtg/wekit/loader/api/", "Ldev/ujhhgtg/wekit/loader/abc/", "Ldev/ujhhgtg/wekit/bootstrap/")
+              "Lcom/wkwt/app/loader/api/", "Lcom/wkwt/app/loader/abc/", "Lcom/wkwt/app/bootstrap/")
     duplicated = [name for name in definitions if name.startswith(shared)]
     assert not duplicated, f"shared runtime duplicated in payload: {duplicated[:8]}"
-    assert "Ldev/ujhhgtg/wekit/loader/startup/PayloadEntryImpl;" in definitions, "release entry not retained"
+    assert "Lcom/wkwt/app/loader/startup/PayloadEntryImpl;" in definitions, "release entry not retained"
 print("PASS private payload packaging/signature")

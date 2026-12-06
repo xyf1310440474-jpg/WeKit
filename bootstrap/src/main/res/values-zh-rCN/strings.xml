@@ -5,10 +5,10 @@
     <string name="dialog_confirm">确定</string>
     <string name="dialog_close">关闭</string>
     <string name="accessibility_overflow_menu">更多选项</string>
-    <string name="module_app_sticker_import_invalid_caller">只允许从微信内的 WeKit 面板启动此操作</string>
+    <string name="module_app_sticker_import_invalid_caller">只允许从微信内的 wkwt 面板启动此操作</string>
     <string name="manager_launch_opening_title">正在打开框架管理器…</string>
     <string name="manager_launch_failed_title">无法打开管理器</string>
-    <string name="manager_launch_invalid_caller">只允许从微信内的 WeKit 面板启动此操作</string>
+    <string name="manager_launch_invalid_caller">只允许从微信内的 wkwt 面板启动此操作</string>
     <string name="manager_launch_root_required">打开 LSPosed 或 Vector 管理器需要 Root 权限</string>
     <string name="manager_launch_failed_message">两种受支持的管理器启动方式均执行失败</string>
     <string name="module_app_activation_active">已激活</string>
@@ -48,7 +48,7 @@
     <string name="noncompose_bsh_empty_result">错误：反编译结果为空。</string>
     <string name="noncompose_bsh_error">错误：%1$s</string>
     <string name="noncompose_bsh_selection_cancelled">已取消选择文件。</string>
-    <string name="telegram_root_permission_required">需要授予 WeKit 模块应用 Root 权限。</string>
+    <string name="telegram_root_permission_required">需要授予 wkwt 模块应用 Root 权限。</string>
     <string name="telegram_database_scan_failed">扫描 Telegram 数据库失败：%1$s</string>
     <string name="telegram_root_command_failed">Root 命令执行失败</string>
     <string name="telegram_database_not_found">未找到 cache4.db，请确认 Telegram 已登录并至少启动过一次。</string>

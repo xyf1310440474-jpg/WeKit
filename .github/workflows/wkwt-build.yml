@@ -1,0 +1,102 @@
+name: wkwt build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo apt-get clean
+          df -h /
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Grant execute permission
+        run: chmod +x gradlew
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: nightly-2026-09-13
+          targets: aarch64-linux-android
+
+      - name: Install Android NDK
+        run: |
+          NDK_VERSION=$(sed -n 's/^ndk = "\(.*\)"/\1/p' gradle/libs.versions.toml)
+          MIN_SDK=$(sed -n 's/^minSdk = "\(.*\)"/\1/p' gradle/libs.versions.toml)
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION"
+          NDK_BIN="$ANDROID_HOME/ndk/$NDK_VERSION/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          test -x "$NDK_BIN/aarch64-linux-android$MIN_SDK-clang"
+          test -x "$NDK_BIN/llvm-strip"
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+          workspaces: . -> target
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.12.8"
+          python-version: "3.12"
+          enable-cache: false
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y gcc-multilib
+          uv sync --locked --managed-python --project wkwt-zygisk --all-groups
+          echo "$GITHUB_WORKSPACE/wkwt-zygisk/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Decode keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/wkwt-keystore.jks"
+          test -s "$RUNNER_TEMP/wkwt-keystore.jks"
+
+      - name: Build local (embedded payload, signed)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WKWT_KEYSTORE_FILE: ${{ runner.temp }}/wkwt-keystore.jks
+          WKWT_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          WKWT_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          WKWT_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./x bootstrap build --local --release
+
+      - name: Verify and collect local APK
+        run: |
+          set -euo pipefail
+          apk="bootstrap/build/outputs/apk/local/bootstrap-local-release.apk"
+          test -f "$apk"
+          uv run --no-sync --project wkwt-zygisk python .github/scripts/verify-dual-apk.py \
+            --check-installer --embedded-payload --allow-guard-strings "$apk"
+          mkdir -p dist/apk
+          cp -v "$apk" dist/apk/wkwt.zip
+          ls -l dist/apk
+
+      - name: Upload wkwt module
+        uses: actions/upload-artifact@v4
+        with:
+          name: wkwt
+          path: dist/apk/wkwt.zip
+          if-no-files-found: error

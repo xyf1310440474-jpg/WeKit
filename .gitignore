@@ -18,7 +18,7 @@ local.properties
 
 /target
 /crates/*/.cargo/config.toml
-/.wekit/
+/.wkwt/
 /dex-test-results/
 /monet-test-results/
 
@@ -32,8 +32,8 @@ local.properties
 /nul
 /app/nul
 /.idea/deploymentTargetSelector.xml
-/app/src/main/jniLibs/*/libwekit_native.so
-/app/src/main/jniLibs/*/libwekit_zygisk.so
+/app/src/main/jniLibs/*/libwkwt_native.so
+/app/src/main/jniLibs/*/libwkwt_zygisk.so
 /build-logic/convention/build/
 
 /decrypted_wechat.db

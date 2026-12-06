@@ -692,7 +692,7 @@ export async function extractWatermarkCandidates(file: File): Promise<string[]> 
       .slice(0, 16)
       .map(([ciphertext]) => ciphertext);
     if (candidates.length > 0) return candidates;
-    throw new Error("未检测到有效的 WeKit 水印。");
+    throw new Error("未检测到有效的 wkwt 水印。");
   } finally {
     bitmap.close();
   }

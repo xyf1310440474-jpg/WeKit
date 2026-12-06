@@ -63,7 +63,7 @@ android {
     ndkVersion = libs.versions.ndk.get()
 
     defaultConfig {
-        applicationId = "dev.ujhhgtg.wekit"
+        applicationId = "com.wkwt.app"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
 
@@ -72,7 +72,7 @@ android {
             abiFilters += "arm64-v8a"
         }
 
-        buildConfigField("String", "TAG", "\"WeKit\"")
+        buildConfigField("String", "TAG", "\"wkwt\"")
     }
 
     lint {
@@ -114,18 +114,18 @@ android {
     @Suppress("LocalVariableName")
     signingConfigs {
         val _storeFile =
-            System.getenv("WEKIT_KEYSTORE_FILE")
-                ?: runCatching { project.property("WEKIT_KEYSTORE_FILE") }.getOrNull() as? String?
+            System.getenv("WKWT_KEYSTORE_FILE")
+                ?: runCatching { project.property("WKWT_KEYSTORE_FILE") }.getOrNull() as? String?
         val _storePassword =
-            System.getenv("WEKIT_KEYSTORE_PASSWORD")
-                ?: runCatching { project.property("WEKIT_KEYSTORE_PASSWORD") }.getOrNull()
+            System.getenv("WKWT_KEYSTORE_PASSWORD")
+                ?: runCatching { project.property("WKWT_KEYSTORE_PASSWORD") }.getOrNull()
                     as? String?
         val _keyAlias =
-            System.getenv("WEKIT_KEY_ALIAS")
-                ?: runCatching { project.property("WEKIT_KEY_ALIAS") }.getOrNull() as? String?
+            System.getenv("WKWT_KEY_ALIAS")
+                ?: runCatching { project.property("WKWT_KEY_ALIAS") }.getOrNull() as? String?
         val _keyPassword =
-            System.getenv("WEKIT_KEY_PASSWORD")
-                ?: runCatching { project.property("WEKIT_KEY_PASSWORD") }.getOrNull() as? String?
+            System.getenv("WKWT_KEY_PASSWORD")
+                ?: runCatching { project.property("WKWT_KEY_PASSWORD") }.getOrNull() as? String?
 
         if (
             _storeFile != null &&
@@ -180,7 +180,7 @@ android {
         }
         jniLibs {
             useLegacyPackaging = true
-            excludes += setOf("**/libwekit_zygisk.so", "**/libwekit_loader.so")
+            excludes += setOf("**/libwkwt_zygisk.so", "**/libwkwt_loader.so")
         }
         resources.excludes +=
             listOf(
@@ -271,7 +271,7 @@ androidComponents {
 val generateMethodHashes =
     tasks.register<GenerateMethodHashesTask>("generateMethodHashes") {
         description = "Generate Dex delegate source hashes"
-        group = "wekit"
+        group = "wkwt"
         sourceDir.set(file("src/main/java"))
         outputDir.set(layout.buildDirectory.dir("generated/source/methodhashes"))
         namespace.set(libs.versions.namespace.get())
@@ -297,7 +297,7 @@ tasks.named("preBuild") {
 val generateNewFeatures =
     tasks.register<GenerateNewFeaturesTask>("generateNewFeatures") {
         description = "Collect features added within the last 30 days of history"
-        group = "wekit"
+        group = "wkwt"
         sourceDir.set(file("src/main/java"))
         repoDir.set(rootProject.layout.projectDirectory)
         outputDir.set(layout.buildDirectory.dir("generated/source/newfeatures"))
@@ -339,7 +339,7 @@ val r8Tool =
 
 val generateScriptDepsDex =
     tasks.register<GenerateScriptDepsDexTask>("generateScriptDepsDex") {
-        group = "wekit"
+        group = "wkwt"
         description =
             "Compile the script-deps extension pack DEX (fastjson2 + okhttp + kotlin-stdlib)"
         jars.from(scriptDeps)
@@ -472,31 +472,31 @@ dependencies {
 
 val dexTestWorkerProperties =
     listOf(
-        "wekit.dexTest.apk",
-        "wekit.dexTest.report",
-        "wekit.dexTest.engineVersion",
-        "wekit.dexTest.engineRevision",
-        "wekit.dexTest.versionCode",
-        "wekit.dexTest.versionName",
-        "wekit.dexTest.buildTag",
-        "wekit.dexTest.isGooglePlay",
-        "wekit.dexTest.features",
-        "wekit.dexTest.workers",
+        "wkwt.dexTest.apk",
+        "wkwt.dexTest.report",
+        "wkwt.dexTest.engineVersion",
+        "wkwt.dexTest.engineRevision",
+        "wkwt.dexTest.versionCode",
+        "wkwt.dexTest.versionName",
+        "wkwt.dexTest.buildTag",
+        "wkwt.dexTest.isGooglePlay",
+        "wkwt.dexTest.features",
+        "wkwt.dexTest.workers",
     )
 val dexTestWorker = providers.gradleProperty("dexTestWorker").map(String::toBoolean).orElse(false)
-val monetCorpus = providers.gradleProperty("wekit.monetCorpus").map(String::toBoolean).orElse(false)
+val monetCorpus = providers.gradleProperty("wkwt.monetCorpus").map(String::toBoolean).orElse(false)
 
 tasks.withType<Test>().configureEach {
-    systemProperty("wekit.monetCorpus", monetCorpus.get())
+    systemProperty("wkwt.monetCorpus", monetCorpus.get())
     systemProperty(
-        "wekit.monetRuntime.dump",
-        providers.gradleProperty("wekit.monetRuntime.dump").orNull.orEmpty(),
+        "wkwt.monetRuntime.dump",
+        providers.gradleProperty("wkwt.monetRuntime.dump").orNull.orEmpty(),
     )
     // Monet resource-graph tests load complete host APKs.
     maxHeapSize = "4g"
     if (dexTestWorker.get()) {
         filter {
-            includeTestsMatching("dev.ujhhgtg.wekit.dextest.DexTestWorkerTest")
+            includeTestsMatching("com.wkwt.app.dextest.DexTestWorkerTest")
         }
         jvmArgumentProviders.add(
             objects.newInstance<JvmSystemPropertyArgumentProvider>().apply {
@@ -508,7 +508,7 @@ tasks.withType<Test>().configureEach {
         outputs.upToDateWhen { false }
     } else {
         filter {
-            excludeTestsMatching("dev.ujhhgtg.wekit.dextest.DexTestWorkerTest")
+            excludeTestsMatching("com.wkwt.app.dextest.DexTestWorkerTest")
         }
     }
 }

@@ -51,7 +51,7 @@ export async function write(
     cache: "no-store",
     headers: {
       "Content-Type": "application/json",
-      "X-WeKit-CSRF-Token": session.data.csrfToken,
+      "X-wkwt-CSRF-Token": session.data.csrfToken,
     },
     body: JSON.stringify(body),
   });
@@ -68,7 +68,7 @@ export async function traceWatermark(
     cache: "no-store",
     headers: {
       "Content-Type": "application/json",
-      "X-WeKit-CSRF-Token": session.data.csrfToken,
+      "X-wkwt-CSRF-Token": session.data.csrfToken,
     },
     body: JSON.stringify({ ciphertext }),
   });
@@ -108,7 +108,7 @@ export async function exportBatch(
   const url = URL.createObjectURL(await response.blob());
   const link = document.createElement("a");
   link.href = url;
-  link.download = `wekit-${kind}-${new Date().toISOString().slice(0, 10)}-${batch}.ndjson`;
+  link.download = `wkwt-${kind}-${new Date().toISOString().slice(0, 10)}-${batch}.ndjson`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return response.headers.get("X-Next-Cursor");

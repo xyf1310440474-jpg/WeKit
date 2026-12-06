@@ -1,17 +1,17 @@
 # ====================================================================
 # XPOSED ENTRY POINTS (Critical Startup)
 # ====================================================================
-Ldev/ujhhgtg/wekit/loader/entry/lxp/LxpHookEntry;
+Lcom/wkwt/app/loader/entry/lxp/LxpHookEntry;
 
 # ====================================================================
 # CORE APIs & INTERNAL HOOKING INTERFACES
 # ====================================================================
-Ldev/ujhhgtg/wekit/features/api/core/WeAppMsgApi;
-Ldev/ujhhgtg/wekit/features/api/core/WeConversationApi;
-Ldev/ujhhgtg/wekit/features/api/core/WeDatabaseApi;
-Ldev/ujhhgtg/wekit/features/api/core/WeDatabaseListenerApi;
-Ldev/ujhhgtg/wekit/features/api/core/WeMessageApi;
-Ldev/ujhhgtg/wekit/features/api/core/WeServiceApi;
-Ldev/ujhhgtg/wekit/features/api/net/WeNetSceneApi;
-Ldev/ujhhgtg/wekit/features/api/net/WePacketHelper;
-Ldev/ujhhgtg/wekit/features/api/net/listener/WePacketDispatcher;
+Lcom/wkwt/app/features/api/core/WeAppMsgApi;
+Lcom/wkwt/app/features/api/core/WeConversationApi;
+Lcom/wkwt/app/features/api/core/WeDatabaseApi;
+Lcom/wkwt/app/features/api/core/WeDatabaseListenerApi;
+Lcom/wkwt/app/features/api/core/WeMessageApi;
+Lcom/wkwt/app/features/api/core/WeServiceApi;
+Lcom/wkwt/app/features/api/net/WeNetSceneApi;
+Lcom/wkwt/app/features/api/net/WePacketHelper;
+Lcom/wkwt/app/features/api/net/listener/WePacketDispatcher;

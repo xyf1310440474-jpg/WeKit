@@ -575,7 +575,7 @@ function WatermarkTracePage() {
         lastResult = await traceWatermark(ciphertext);
         if (lastResult.matched) break;
       }
-      if (!lastResult) throw new Error("未检测到有效的 WeKit 水印。");
+      if (!lastResult) throw new Error("未检测到有效的 wkwt 水印。");
       setResult(lastResult);
     } catch (e) {
       setError((e as Error).message);
@@ -1541,7 +1541,7 @@ export default function App() {
         <a className="brand" href="#/overview">
           <span className="brand-mark">W</span>
           <div>
-            <strong>WeKit</strong>
+            <strong>wkwt</strong>
             <small>管理后台</small>
           </div>
         </a>
@@ -1574,7 +1574,7 @@ export default function App() {
       <main>
         <header className="topbar">
           <div className="breadcrumbs">
-            WeKit <span>/</span> {title}
+            wkwt <span>/</span> {title}
           </div>
           <span className="secure-dot">受保护的管理入口</span>
         </header>

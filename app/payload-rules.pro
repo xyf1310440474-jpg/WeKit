@@ -1,2 +1,2 @@
--keep class dev.ujhhgtg.wekit.loader.startup.PayloadEntryImpl { public <init>(); public void start(dev.ujhhgtg.wekit.loader.api.PayloadEnvironment); }
+-keep class com.wkwt.app.loader.startup.PayloadEntryImpl { public <init>(); public void start(com.wkwt.app.loader.api.PayloadEnvironment); }
 -keepclasseswithmembernames,includedescriptorclasses class * { native <methods>; }

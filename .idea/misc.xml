@@ -2,8 +2,8 @@
 <project version="4">
   <component name="CidrRootsConfiguration">
     <excludeRoots>
-      <file path="$PROJECT_DIR$/crates/wekit-native" />
-      <file path="$PROJECT_DIR$/crates/wekit-native-common" />
+      <file path="$PROJECT_DIR$/crates/wkwt-native" />
+      <file path="$PROJECT_DIR$/crates/wkwt-native-common" />
       <file path="$PROJECT_DIR$/target" />
     </excludeRoots>
   </component>

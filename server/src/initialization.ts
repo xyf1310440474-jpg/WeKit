@@ -198,7 +198,7 @@ export async function initialize(env: Env, req: Request): Promise<Response> {
   const key = await unwrap(
     env,
     JSON.parse(release.content_key_wrapped_json) as Wrapped,
-    `WEKIT-CONTENT-KEY-V1\n${result.payloadId}\n`,
+    `WKWT-CONTENT-KEY-V1\n${result.payloadId}\n`,
   );
   if (key.length !== 32) throw new Error("Invalid stored content key");
   return json({
@@ -290,9 +290,9 @@ export async function download(
   payloadId: string,
 ): Promise<Response> {
   const fields = {
-    requestId: req.headers.get("x-wekit-request-id"),
-    installationId: req.headers.get("x-wekit-installation-id"),
-    processNonce: req.headers.get("x-wekit-process-nonce"),
+    requestId: req.headers.get("x-wkwt-request-id"),
+    installationId: req.headers.get("x-wkwt-installation-id"),
+    processNonce: req.headers.get("x-wkwt-process-nonce"),
   };
   const auth = await authenticate(env, req, new Uint8Array(), fields);
   if (auth.installationId) {

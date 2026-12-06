@@ -1,0 +1,31 @@
+package com.wkwt.app.constants
+
+import com.wkwt.app.data.KvStore.prefOption
+
+object Preferences {
+    const val SHOW_STARTUP_TOAST = "toast_startup"
+    const val MATCH_GENERIC_WXID_EXP = "match_generic_wxid"
+    const val UI_LANGUAGE = "ui_language"
+
+    // Settings UI theming
+    const val THEME_MODE = "settings_theme_mode"
+
+    /**
+     * Legacy switch for the module pages' predictive back; only read to seed
+     * PredictiveBackGestures.
+     */
+    const val THEME_PREDICTIVE_BACK_ENABLED = "settings_theme_predictive_back_enabled"
+    const val THEME_PAGE_TRANSITION_ANIMATION = "settings_theme_page_transition_animation"
+    const val THEME_DYNAMIC_WALLPAPER = "settings_theme_dynamic_wallpaper"
+    const val THEME_PALETTE_STYLE = "settings_theme_palette_style"
+    const val THEME_COLOR_SPEC = "settings_theme_color_spec"
+    const val THEME_SEED_COLOR = "settings_theme_seed_color"
+
+    // Python entry-script editor
+    const val PYTHON_EDITOR_SOFT_WRAP = "python_editor_soft_wrap"
+
+    var showStartupToast by prefOption(SHOW_STARTUP_TOAST, false)
+    var matchGenericWxIdExp by prefOption(MATCH_GENERIC_WXID_EXP, true)
+
+    var pythonEditorSoftWrap by prefOption(PYTHON_EDITOR_SOFT_WRAP, false)
+}

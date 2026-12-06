@@ -76,7 +76,7 @@ def prepare(args, output):
     count = (apk_size + CHUNK_SIZE - 1) // CHUNK_SIZE
     if count > 0xffffffff:
         raise ValueError("too many encryption chunks")
-    aad_prefix = f"WEKIT-APK-V1\n{payload_id}\n{apk_hash}\n".encode() + struct.pack(">QI", apk_size, count)
+    aad_prefix = f"WKWT-APK-V1\n{payload_id}\n{apk_hash}\n".encode() + struct.pack(">QI", apk_size, count)
     cipher_path = output / "cipher.bin"
     temporary = output / "cipher.bin.part"
     aes = AESGCM(key)
@@ -94,7 +94,7 @@ def prepare(args, output):
     version = subprocess.check_output(["git", "rev-parse", "--short=8", "HEAD"], text=True).strip()
     manifest = {
         "payloadId": payload_id, "businessVersion": f"git+{version}", "sourceCommit": commit,
-        "entryClass": "dev.ujhhgtg.wekit.loader.startup.PayloadEntryImpl",
+        "entryClass": "com.wkwt.app.loader.startup.PayloadEntryImpl",
         "apkSha256": apk_hash, "apkSize": apk_size,
         "cipherSha256": digest_file(cipher_path), "cipherSize": cipher_path.stat().st_size,
         "encryption": {"algorithm": "AES-256-GCM", "chunkSize": CHUNK_SIZE,
@@ -105,7 +105,7 @@ def prepare(args, output):
     signing = serialization.load_pem_private_key(args.signing_key_file.read_bytes(), password=None)
     if not isinstance(signing, ec.EllipticCurvePrivateKey) or not isinstance(signing.curve, ec.SECP256R1):
         raise ValueError("release signing key must be EC P-256")
-    r, s = utils.decode_dss_signature(signing.sign(b"WEKIT-RELEASE-V1\0" + raw, ec.ECDSA(hashes.SHA256())))
+    r, s = utils.decode_dss_signature(signing.sign(b"WKWT-RELEASE-V1\0" + raw, ec.ECDSA(hashes.SHA256())))
     envelope = {"keyId": args.key_id, "manifest": b64(raw),
                 "signature": b64(r.to_bytes(32, "big") + s.to_bytes(32, "big"))}
     state = {"jobId": uuid.uuid4().hex, "payloadId": payload_id, "manifest": envelope,
@@ -157,8 +157,8 @@ class Publisher:
             claims = {
                 "sha": self.source_commit,
                 "runId": "local-" + secrets.token_hex(16),
-                "iss": "wekit-ci",
-                "aud": "wekit-publication",
+                "iss": "wkwt-ci",
+                "aud": "wkwt-publication",
                 "sub": f"{self.repository_owner_id}:{self.repository_id}",
                 "iat": now,
                 "exp": now + 600,

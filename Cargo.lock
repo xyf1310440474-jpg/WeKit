@@ -3266,7 +3266,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88"
 
 [[package]]
-name = "wekit-native"
+name = "wkwt-native"
 version = "0.1.0"
 dependencies = [
  "anyhow",
@@ -3287,11 +3287,11 @@ dependencies = [
  "silk-v3-sys",
  "symphonia",
  "webm-iterable",
- "wekit-native-common",
+ "wkwt-native-common",
 ]
 
 [[package]]
-name = "wekit-native-common"
+name = "wkwt-native-common"
 version = "0.1.0"
 dependencies = [
  "anyhow",
@@ -3299,7 +3299,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "wekit-read-receipts-server"
+name = "wkwt-read-receipts-server"
 version = "0.1.0"
 dependencies = [
  "axum 0.8.9",
@@ -3317,7 +3317,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "wekit-zygisk"
+name = "wkwt-zygisk"
 version = "0.1.0"
 dependencies = [
  "anyhow",
@@ -3325,7 +3325,7 @@ dependencies = [
  "jni",
  "libc",
  "sha2",
- "wekit-native-common",
+ "wkwt-native-common",
  "zip",
 ]
 

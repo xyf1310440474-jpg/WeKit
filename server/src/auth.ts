@@ -147,12 +147,12 @@ export async function authenticate(
   newSpki?: string,
 ): Promise<Auth> {
   const token = await tokenHash(req),
-    requestId = header(req, "x-wekit-request-id"),
-    challengeId = header(req, "x-wekit-challenge-id"),
-    processNonce = header(req, "x-wekit-process-nonce", nonce);
+    requestId = header(req, "x-wkwt-request-id"),
+    challengeId = header(req, "x-wkwt-challenge-id"),
+    processNonce = header(req, "x-wkwt-process-nonce", nonce);
   unb64(processNonce, 32);
-  const installationId = req.headers.get("x-wekit-installation-id"),
-    registrationId = req.headers.get("x-wekit-registration-id");
+  const installationId = req.headers.get("x-wkwt-installation-id"),
+    registrationId = req.headers.get("x-wkwt-registration-id");
   if (Boolean(installationId) === Boolean(registrationId))
     fail(400, "INVALID_HEADER", "主体头无效");
   let actorId: string;
@@ -163,7 +163,7 @@ export async function authenticate(
   // before the credential row is known. They are still validated in the original order below,
   // which keeps the observable failure precedence unchanged.
   const route = path(req),
-    grantId = req.headers.get("x-wekit-grant-id") ?? "";
+    grantId = req.headers.get("x-wkwt-grant-id") ?? "";
   /** Set by the credential path when its joined challenge row was valid. */
   let challengeNonce: string | null = null;
   if (!id.safeParse(registrationId ?? installationId).success)
@@ -259,9 +259,9 @@ export async function authenticate(
   const bodyHash = await sha(raw);
   await verify(
     spki,
-    header(req, "x-wekit-signature", binary.length(86)),
+    header(req, "x-wkwt-signature", binary.length(86)),
     [
-      "WEKIT-REQUEST-V1",
+      "WKWT-REQUEST-V1",
       req.method,
       route,
       bodyHash,
@@ -277,7 +277,7 @@ export async function authenticate(
   );
   const digest = await sha(
     [
-      "WEKIT-OPERATION-V1",
+      "WKWT-OPERATION-V1",
       req.method,
       route,
       bodyHash,

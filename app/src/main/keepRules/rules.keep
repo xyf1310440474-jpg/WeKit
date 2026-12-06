@@ -10,9 +10,9 @@
 -dontwarn io.github.libxposed.annotation.**
 
 # Scripting APIs and Python settings
--keep public class dev.ujhhgtg.wekit.python.api.** { *; }
--keep public class dev.ujhhgtg.wekit.features.api.** { public *; }
--keep public class dev.ujhhgtg.wekit.loader.abc.IHookBridge$IMemberHookParam { public *; }
+-keep public class com.wkwt.app.python.api.** { *; }
+-keep public class com.wkwt.app.features.api.** { public *; }
+-keep public class com.wkwt.app.loader.abc.IHookBridge$IMemberHookParam { public *; }
 
 
 # BeanShell

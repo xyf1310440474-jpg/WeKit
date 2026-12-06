@@ -19,7 +19,7 @@ import { LIMITS, type Env } from "./env";
 import type { ChallengeTicket } from "./contracts";
 
 /** Header the bootstrap client uses to report how many floating init tickets it holds. */
-export const CHALLENGE_POOL_HEADER = "x-wekit-challenge-pool";
+export const CHALLENGE_POOL_HEADER = "x-wkwt-challenge-pool";
 /** How many floating tickets a fully provisioned client should hold. */
 export const CHALLENGE_POOL_TARGET = 2;
 

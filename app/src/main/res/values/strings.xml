@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">WeKit</string>
+    <string name="app_name" translatable="false">wkwt</string>
     <string name="app_description">WeChat, now with superpowers\nUjhhgtg@github</string>
     <string name="res_inject_success" translatable="false">Resources injection success</string>
 
@@ -20,10 +20,10 @@
     <string name="accessibility_overflow_menu">More options</string>
     <string name="brand_github" translatable="false">GitHub</string>
     <string name="brand_telegram" translatable="false">Telegram</string>
-    <string name="module_app_sticker_import_invalid_caller">This action can only be started from the WeKit panel inside WeChat.</string>
+    <string name="module_app_sticker_import_invalid_caller">This action can only be started from the wkwt panel inside WeChat.</string>
     <string name="manager_launch_opening_title">Opening framework manager…</string>
     <string name="manager_launch_failed_title">Unable to open manager</string>
-    <string name="manager_launch_invalid_caller">This action can only be started from the WeKit panel inside WeChat.</string>
+    <string name="manager_launch_invalid_caller">This action can only be started from the wkwt panel inside WeChat.</string>
     <string name="manager_launch_root_required">Root access is required to open the LSPosed or Vector manager.</string>
     <string name="manager_launch_failed_message">Both supported manager launch methods failed.</string>
     <string name="manager_launch_no_root_manager">No supported Root manager was found.</string>
@@ -103,7 +103,7 @@
     <string name="dex_cache_cloud_downloading">Downloading and validating the cloud resolution report…</string>
     <string name="dex_cache_total_progress">Total progress: %1$d/%2$d</string>
     <string name="dex_cache_start_local_resolution">Start resolution</string>
-    <string name="dex_error_report_title">=== WeKit Dex Resolution Error Report ===</string>
+    <string name="dex_error_report_title">=== wkwt Dex Resolution Error Report ===</string>
     <string name="dex_error_report_entry">%1$d. %2$s\n   %3$s\n\n</string>
     <plurals name="dex_cache_rerun_message">
         <item quantity="one">All Dex caches will be cleared and %1$d feature will be resolved again. WeChat restarts automatically when finished.</item>
@@ -242,8 +242,8 @@
     <string name="home_module_activated">Module activated</string>
     <string name="home_device_info_title">Device information</string>
     <string name="home_learn_more_title">Learn more</string>
-    <string name="home_learn_more_item_title">WeKit documentation</string>
-    <string name="home_learn_more_item_summary">Learn how to configure and use WeKit</string>
+    <string name="home_learn_more_item_title">wkwt documentation</string>
+    <string name="home_learn_more_item_summary">Learn how to configure and use wkwt</string>
     <string name="home_wechat_version">WeChat version</string>
     <string name="home_module_version">Module version</string>
     <string name="home_build_time">Build time</string>
@@ -515,7 +515,7 @@
     <string name="feature_hide_other_devices_banner_name">Hide other device banners</string>
     <string name="feature_hide_other_devices_banner_description">Hide other devices logged in banner at top of homepage</string>
     <string name="feature_monet_engine_name">Monet engine</string>
-    <string name="feature_monet_engine_description">Apply the WeKit palette to WeChat UI resources and supported Flutter themes at runtime.</string>
+    <string name="feature_monet_engine_description">Apply the wkwt palette to WeChat UI resources and supported Flutter themes at runtime.</string>
     <string name="feature_beautify_navigation_bar_name">Beautify home navigation bar</string>
     <string name="feature_beautify_navigation_bar_description">Restyle the home bottom bar and manage its pages and badges, edited live on the home screen</string>
     <string name="feature_themes_name">Themes</string>
@@ -609,7 +609,7 @@
     <string name="feature_markdown_rendering_name">Markdown rendering</string>
     <string name="feature_markdown_rendering_description">Rendering Markdown messages</string>
     <string name="feature_merge_chat_message_context_menu_items_name">Merge message context-menu items</string>
-    <string name="feature_merge_chat_message_context_menu_items_description">After it is turned on, only one WeKit item will be displayed in the message long-press menu. After clicking, all module menu items will be displayed in the dialog box.</string>
+    <string name="feature_merge_chat_message_context_menu_items_description">After it is turned on, only one wkwt item will be displayed in the message long-press menu. After clicking, all module menu items will be displayed in the dialog box.</string>
     <string name="feature_merge_messages_into_groups_name">Group consecutive messages</string>
     <string name="feature_merge_messages_into_groups_description">Combine multiple consecutive messages from the same sender into one message display (Telegram style)</string>
     <string name="feature_message_entrance_animation_name">Message entry animation</string>
@@ -762,7 +762,7 @@
     <string name="feature_mark_all_as_read_name">Mark all as read</string>
     <string name="feature_mark_all_as_read_description">Add the "Clear Unread" option to the menu in the upper right corner of the homepage</string>
     <string name="feature_module_settings_name">Module settings</string>
-    <string name="feature_module_settings_description">Add the "WeKit" option to the menu in the upper right corner of the homepage</string>
+    <string name="feature_module_settings_description">Add the "wkwt" option to the menu in the upper right corner of the homepage</string>
     <string name="feature_open_conversation_menu_name">Open conversation menu</string>
     <string name="feature_open_conversation_menu_description">Add the "Jump to Conversation" option to the menu in the upper right corner of the homepage</string>
     <string name="feature_toggle_all_conversations_visibility_name">Toggle all conversation visibility</string>
@@ -910,7 +910,7 @@
     <string name="feature_power_saver_name">Power saver</string>
     <string name="feature_power_saver_description">Take some measures to reduce WeChat’s power consumption</string>
     <string name="feature_predictive_back_gestures_name">Predictive back gestures</string>
-    <string name="feature_predictive_back_gestures_description">Enables system predictive back for WeKit\'s own pages and in WeChat: the back-to-home preview on an idle chat list, a finger-following swipe out of chats on the main screen and in conversation folders, and the standard animation on other pages without back handling of their own. Anything that would take the back first (panels, multi-select, search, overlays) keeps WeChat\'s own behavior\nExperimental; takes effect after restarting WeChat</string>
+    <string name="feature_predictive_back_gestures_description">Enables system predictive back for wkwt\'s own pages and in WeChat: the back-to-home preview on an idle chat list, a finger-following swipe out of chats on the main screen and in conversation folders, and the standard animation on other pages without back handling of their own. Anything that would take the back first (panels, multi-select, search, overlays) keeps WeChat\'s own behavior\nExperimental; takes effect after restarting WeChat</string>
     <string name="feature_prevent_module_data_deletion_name">Prevent WeChat from cleaning module data</string>
     <string name="feature_prevent_module_data_deletion_description">Prevent WeChat "Settings → Storage → Cleanup" from deleting module data</string>
     <string name="feature_prevent_xposed_detection_name">Disable WeChat from detecting Xposed</string>
@@ -1568,7 +1568,7 @@
     <string name="sticker_telegram_single_title">Import one pack from Telegram</string>
     <string name="sticker_telegram_source_manual_description">Read a Telegram database with the system file picker</string>
     <string name="sticker_telegram_source_manual_title">Select a Telegram database manually (cache4.db)</string>
-    <string name="sticker_telegram_source_root_description">Open the WeKit module app to scan instances and parse their databases</string>
+    <string name="sticker_telegram_source_root_description">Open the wkwt module app to scan instances and parse their databases</string>
     <string name="sticker_telegram_source_root_title">Read the Telegram database directly with root access</string>
     <string name="sticker_telegram_token_required">Enter a Telegram Bot Token in Settings first</string>
     <string name="sticker_telegram_will_import">Will import: %1$s</string>
@@ -1925,7 +1925,7 @@
     <string name="chat_forward_untested_type_warning">Warning: this message type has not been tested. Falling back to sending it as a card, which may fail.</string>
     <string name="chat_redirect_path_exists">The current directory already exists.</string>
     <string name="chat_redirect_path_not_directory">The current path exists but is not a directory. Downloads will fall back to the default directory.</string>
-    <string name="chat_redirect_path_will_create">The current directory does not exist. WeKit will try to create it when downloading.</string>
+    <string name="chat_redirect_path_will_create">The current directory does not exist. wkwt will try to create it when downloading.</string>
     <string name="chat_redirect_save_directory">Save directory</string>
     <string name="chat_redirect_actual_directory">Actual directory: %1$s</string>
     <string name="chat_redirect_default_directory_hint">Leave blank to use the default directory: %1$s</string>
@@ -2537,7 +2537,7 @@
     <plurals name="contacts_detect_marking"><item quantity="one">Applying label “%1$s”; please wait…\nCompleted: %2$d/%3$d friend</item><item quantity="other">Applying label “%1$s”; please wait…\nCompleted: %2$d/%3$d friends</item></plurals>
     <string name="contacts_detect_stop">Stop</string>
     <string name="contacts_detect_back">Back</string>
-    <string name="contacts_detect_suggested_label">WeKit_deleted_friends_%1$s</string>
+    <string name="contacts_detect_suggested_label">wkwt_deleted_friends_%1$s</string>
     <string name="contacts_detect_mark_label">Apply label</string>
     <string name="contacts_detect_delete_all">Delete all</string>
     <string name="contacts_hide_restored">Hidden contacts restored</string>
@@ -2817,11 +2817,11 @@
     <string name="shortvideos_unknown_media_type">Unknown media type</string>
     <string name="shortvideos_image_download_started">Starting download of image %1$d</string>
     <string name="shortvideos_image_download_reported_success">Download completed for image %1$d</string>
-    <string name="shortvideos_image_downloaded_to">Image saved to /sdcard/Download/WeKit/%1$s</string>
+    <string name="shortvideos_image_downloaded_to">Image saved to /sdcard/Download/wkwt/%1$s</string>
     <string name="shortvideos_downloading_video">Downloading video…</string>
     <string name="shortvideos_decrypting_video">Decrypting video…</string>
     <string name="shortvideos_video_download_failed">Video download failed</string>
-    <string name="shortvideos_video_downloaded_to">Video saved to /sdcard/Download/WeKit/%1$s</string>
+    <string name="shortvideos_video_downloaded_to">Video saved to /sdcard/Download/wkwt/%1$s</string>
     <string name="shortvideos_video_download_started">Starting video download</string>
 
     <!-- Task 5 group 2: themes and home side panel -->
@@ -3423,7 +3423,7 @@
     <string name="system_api_server_port">Port</string>
     <string name="system_api_server_invalid_port">Invalid port!</string>
     <!-- Non-Compose and injected-host messages -->
-    <string name="noncompose_features_loaded">WeKit loaded successfully!</string>
+    <string name="noncompose_features_loaded">wkwt loaded successfully!</string>
     <string name="noncompose_restarting_host">Restarting…</string>
     <string name="noncompose_bsh_saved">Saved to %1$s</string>
     <string name="noncompose_bsh_empty_result">Error: the decompiled result is empty.</string>
@@ -3432,15 +3432,15 @@
     <string name="noncompose_moments_thumbnail_warning">Warning: using a thumbnail. View the image once first to download the original.</string>
     <string name="noncompose_chat_input_no_actions">No chat input-bar actions are available.</string>
     <string name="noncompose_chat_input_actions_title">Chat actions</string>
-    <string name="noncompose_message_menu_no_actions">No WeKit menu actions are available for the selected messages.</string>
+    <string name="noncompose_message_menu_no_actions">No wkwt menu actions are available for the selected messages.</string>
     <plurals name="noncompose_message_menu_selected_title">
-        <item quantity="one">WeKit (%1$d message)</item>
-        <item quantity="other">WeKit (%1$d messages)</item>
+        <item quantity="one">wkwt (%1$d message)</item>
+        <item quantity="other">wkwt (%1$d messages)</item>
     </plurals>
     <string name="noncompose_message_menu_adapted_section">Actions supporting multiple messages</string>
     <string name="noncompose_message_menu_automatic_section">Actions automatically applied to multiple messages</string>
-    <string name="noncompose_wekit_settings_entry">WeKit settings</string>
-    <string name="noncompose_wekit_settings_group">Plugins</string>
+    <string name="noncompose_wkwt_settings_entry">wkwt settings</string>
+    <string name="noncompose_wkwt_settings_group">Plugins</string>
 
     <!-- WeAgent live panel -->
     <string name="agent_panel_collapse_sessions">Collapse session sidebar</string>
@@ -3483,7 +3483,7 @@
     <string name="agent_panel_rejection_reason">Rejection reason (optional)</string>
     <string name="agent_panel_reject">Reject</string>
     <string name="agent_panel_approve">Approve</string>
-    <string name="telegram_root_permission_required">Grant root access to the WeKit module app.</string>
+    <string name="telegram_root_permission_required">Grant root access to the wkwt module app.</string>
     <string name="telegram_database_scan_failed">Failed to scan Telegram databases: %1$s</string>
     <string name="telegram_root_command_failed">The root command failed</string>
     <string name="telegram_database_not_found">No cache4.db was found. Make sure Telegram is signed in and has been opened at least once.</string>
@@ -3531,7 +3531,7 @@
     <string name="monet_resolve_title">Analyzing WeChat resources</string>
     <string name="monet_resolve_failed">Analysis failed during %1$s: %2$s</string>
     <string name="monet_options_title">Monet engine</string>
-    <string name="monet_color_source_summary">Follows the WeKit theme (dynamic wallpaper color or seed color). Change it in WeKit settings → Theme.</string>
+    <string name="monet_color_source_summary">Follows the wkwt theme (dynamic wallpaper color or seed color). Change it in wkwt settings → Theme.</string>
     <string name="monet_status">Resource bindings</string>
     <string name="monet_status_summary">%1$d/%2$d roles resolved for this WeChat build</string>
     <string name="monet_status_missing">Not analyzed yet</string>
@@ -3750,7 +3750,7 @@
     <string name="custom_notify_mode">Notifications</string>
     <string name="custom_notify_mode_notify">Notify</string>
     <string name="custom_notify_mode_dnd">Do not disturb</string>
-    <string name="custom_notify_take_over">WeKit notification style</string>
+    <string name="custom_notify_take_over">wkwt notification style</string>
     <string name="custom_notify_take_over_on">Replace WeChat’s notification with the settings below</string>
     <string name="custom_notify_take_over_off">Keep WeChat’s notification; only the filters apply</string>
     <string name="custom_notify_sound">Sound</string>
@@ -4037,15 +4037,15 @@
     <string name="beautify_home_contacts">Contacts</string>
     <string name="beautify_home_discover">Discover</string>
     <string name="beautify_home_me">Me</string>
-    <string name="beautify_home_action_failed">Native action unavailable. See the WeKit log for details.</string>
+    <string name="beautify_home_action_failed">Native action unavailable. See the wkwt log for details.</string>
     <string name="feature_unlock_live_photos_name">Unlock live photos</string>
-    <string name="feature_unlock_live_photos_description">Enable live photos in chats and Moments. Use the system implementation when present, otherwise use WeKit for standard JPEG Motion Photos.</string>
-    <string name="live_photo_force_wekit">Force WeKit backend</string>
-    <string name="live_photo_force_wekit_description">Use WeKit even when a system implementation exists. Takes effect after restarting WeChat.</string>
+    <string name="feature_unlock_live_photos_description">Enable live photos in chats and Moments. Use the system implementation when present, otherwise use wkwt for standard JPEG Motion Photos.</string>
+    <string name="live_photo_force_wkwt">Force wkwt backend</string>
+    <string name="live_photo_force_wkwt_description">Use wkwt even when a system implementation exists. Takes effect after restarting WeChat.</string>
     <string name="live_photo_oplus_compatibility">OPlus compatibility option</string>
-    <string name="live_photo_oplus_compatibility_description">Improve compatibility with OPlus Gallery for single-file exports. Only affects the WeKit backend; takes effect on the next save.</string>
+    <string name="live_photo_oplus_compatibility_description">Improve compatibility with OPlus Gallery for single-file exports. Only affects the wkwt backend; takes effect on the next save.</string>
     <string name="live_photo_vivo_compatibility">Vivo compatibility option</string>
-    <string name="live_photo_vivo_compatibility_description">Improve saving compatibility for Motion Photos from Vivo systems. Only affects the WeKit backend; takes effect on the next save.</string>
+    <string name="live_photo_vivo_compatibility_description">Improve saving compatibility for Motion Photos from Vivo systems. Only affects the wkwt backend; takes effect on the next save.</string>
     <string name="live_photo_vivo_compatibility_disabled">Off</string>
     <string name="live_photo_vivo_compatibility_dual_file">Vivo V1 dual-file format</string>
     <string name="live_photo_vivo_compatibility_single_file">Vivo V2 single-file format</string>
@@ -4053,6 +4053,6 @@
     <string name="live_photo_current_backend">Current backend</string>
     <string name="live_photo_backend_inactive">Feature inactive</string>
     <string name="live_photo_backend_system">System implementation</string>
-    <string name="live_photo_backend_wekit">WeKit implementation</string>
+    <string name="live_photo_backend_wkwt">wkwt implementation</string>
     <string name="live_photo_backend_unknown">Implementation source unknown; existing methods pass through</string>
 </resources>

@@ -207,9 +207,9 @@ fn build_python_runtime(root: &Path, dist: &Path) -> Result<PackIndexEntry> {
         fs::remove_dir_all(&api_repo)?;
     }
     fs::create_dir_all(&api_repo)?;
-    let repo_property = format!("-PwekitPythonApiRepo={}", api_repo.display());
-    let version_property = format!("-PwekitPythonApiVersion={api_version}");
-    let python_property = format!("-PwekitPythonBuildExecutable={}", build_python.display());
+    let repo_property = format!("-PwkwtPythonApiRepo={}", api_repo.display());
+    let version_property = format!("-PwkwtPythonApiVersion={api_version}");
+    let python_property = format!("-PwkwtPythonBuildExecutable={}", build_python.display());
 
     let status = Command::new(gradlew)
         .args([":libs:python-runtime-api:bundleReleaseAar", "--quiet"])
@@ -218,7 +218,7 @@ fn build_python_runtime(root: &Path, dist: &Path) -> Result<PackIndexEntry> {
         .context("failed to build Python runtime API")?;
     anyhow::ensure!(status.success(), "Python runtime API build failed");
     let api_dir = api_repo
-        .join("dev/ujhhgtg/wekit/python-runtime-api")
+        .join("com/wkwt/app/python-runtime-api")
         .join(api_version);
     fs::create_dir_all(&api_dir)?;
     let api_name = format!("python-runtime-api-{api_version}");
@@ -229,7 +229,7 @@ fn build_python_runtime(root: &Path, dist: &Path) -> Result<PackIndexEntry> {
     fs::write(
         api_dir.join(format!("{api_name}.pom")),
         format!(
-            "<project><modelVersion>4.0.0</modelVersion><groupId>dev.ujhhgtg.wekit</groupId><artifactId>python-runtime-api</artifactId><version>{api_version}</version><packaging>aar</packaging></project>"
+            "<project><modelVersion>4.0.0</modelVersion><groupId>com.wkwt.app</groupId><artifactId>python-runtime-api</artifactId><version>{api_version}</version><packaging>aar</packaging></project>"
         ),
     )?;
 
@@ -251,8 +251,8 @@ fn build_python_runtime(root: &Path, dist: &Path) -> Result<PackIndexEntry> {
     let patched_bridge = build_patched_chaquopy_bridge(root, &catalog)?;
     let native_wheels = build_python_native_wheels(root, &catalog, &build_python)?;
     let second_dex = build_runtime_multidex_probe(root, &catalog)?;
-    let bridge_property = format!("-PwekitPatchedChaquopyBridge={}", patched_bridge.display());
-    let wheel_property = format!("-PwekitPythonWheelDirectory={}", native_wheels.display());
+    let bridge_property = format!("-PwkwtPatchedChaquopyBridge={}", patched_bridge.display());
+    let wheel_property = format!("-PwkwtPythonWheelDirectory={}", native_wheels.display());
 
     let status = Command::new(gradlew)
         .args([
@@ -371,7 +371,7 @@ fn build_python_native_wheels(
         ),
     ];
     let mut cache_hasher = Sha256::new();
-    cache_hasher.update(b"wekit-python-native-wheels-v1\0");
+    cache_hasher.update(b"wkwt-python-native-wheels-v1\0");
     cache_hasher.update(revision.as_bytes());
     cache_hasher.update(python_version.as_bytes());
     cache_hasher.update(ndk_version.as_bytes());
@@ -518,7 +518,7 @@ fn build_patched_chaquopy_bridge(root: &Path, catalog: &toml::Value) -> Result<P
     let artifact = build_root.join("artifacts/chaquopy.so");
     let cache_key_path = build_root.join("cache-key");
     let mut cache_hasher = Sha256::new();
-    cache_hasher.update(b"wekit-chaquopy-bridge-v1\0");
+    cache_hasher.update(b"wkwt-chaquopy-bridge-v1\0");
     cache_hasher.update(revision.as_bytes());
     cache_hasher.update(cython_version.as_bytes());
     cache_hasher.update(python_version.as_bytes());
@@ -749,7 +749,7 @@ fn build_runtime_multidex_probe(root: &Path, catalog: &toml::Value) -> Result<Pa
         Command::new(d8)
             .args(["--min-api", min_sdk, "--output"])
             .arg(&dex)
-            .arg(classes.join("dev/ujhhgtg/wekit/python/runtime/RuntimeMultidexProbe.class")),
+            .arg(classes.join("com/wkwt/app/python/runtime/RuntimeMultidexProbe.class")),
         "build runtime classes2.dex probe",
     )?;
     let output = dex.join("classes.dex");
@@ -855,7 +855,7 @@ fn inspect_runtime_container(path: &Path) -> Result<String> {
 }
 
 fn build_python_sdk_artifact(root: &Path, dist: &Path) -> Result<()> {
-    let output = dist.join("wekit-python-sdk.zip");
+    let output = dist.join("wkwt-python-sdk.zip");
     let mut zip = ZipWriter::new(File::create(&output)?);
     let options = SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
     for (prefix, directory) in [

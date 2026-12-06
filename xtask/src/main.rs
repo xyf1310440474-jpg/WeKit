@@ -1,4 +1,4 @@
-//! WeKit xtask — build automation for the WeKit Android project.
+//! wkwt xtask — build automation for the wkwt Android project.
 //!
 //! Usage: cargo xtask <COMMAND>
 //!
@@ -9,7 +9,7 @@
 //!   check [OPTIONS]      Run `cargo check` on the native library.
 //!   clippy [OPTIONS]     Run `cargo clippy` on the native library.
 //!   fmt                  Format Rust (cargo fmt) and Kotlin/Gradle (spotlessApply).
-//!   dex-test [OPTIONS]   Resolve WeKit DexSQL targets against desktop APKs.
+//!   dex-test [OPTIONS]   Resolve wkwt DexSQL targets against desktop APKs.
 //!   dex-report-diff      Compare member signatures in existing per-APK reports.
 //!   dex-test-ci          Prepare APK sources and mutable Dex-Test Release assets.
 //!   i18n-check           Validate the Android English and Chinese resource catalogs.
@@ -64,14 +64,14 @@ static ABI_TABLE: &[AbiSpec] = &[AbiSpec {
 /// ABIs included in release APKs (the default build targets).
 static RELEASE_ABIS: &[&str] = &["arm64-v8a"];
 
-const ZYGISK_CARGO_PACKAGE: &str = "wekit-zygisk";
-const ZYGISK_MODULE_ID: &str = "wekit_zygisk";
+const ZYGISK_CARGO_PACKAGE: &str = "wkwt-zygisk";
+const ZYGISK_MODULE_ID: &str = "wkwt_zygisk";
 // ── CLI ────────────────────────────────────────────────────────────────────────
 
 #[derive(Parser)]
 #[command(
     name = "cargo xtask",
-    about = "WeKit build automation",
+    about = "wkwt build automation",
     long_about = None,
     disable_help_subcommand = true,
 )]
@@ -192,15 +192,15 @@ struct PublishArgs {
     #[arg(long, default_value = "app/build/outputs/apk/release/app-release.apk")]
     apk: PathBuf,
     /// API origin containing /ci endpoints.
-    #[arg(long, default_value = "https://auth.wekit.ujhhgtg.dev")]
+    #[arg(long, default_value = "https://auth.wkwt.ujhhgtg.dev")]
     api_url: String,
     /// Publication audience (retained for the GitHub OIDC compatibility path).
-    #[arg(long, default_value = "wekit-payload-publication")]
+    #[arg(long, default_value = "wkwt-payload-publication")]
     audience: String,
     /// P-256 release signing private key PEM path; never printed or uploaded.
     #[arg(
         long,
-        default_value = "/home/ujhhgtg/.config/wekit-release/remote-payload-release-20261011.pem"
+        default_value = "/home/ujhhgtg/.config/wkwt-release/remote-payload-release-20261011.pem"
     )]
     signing_key_file: PathBuf,
     #[arg(long, default_value = "release-20261011-1")]
@@ -208,7 +208,7 @@ struct PublishArgs {
     /// Local release-machine secret JSON. Omit only when running inside GitHub Actions.
     #[arg(
         long,
-        default_value = "/home/ujhhgtg/.config/wekit-release/remote-payload-production-secrets.json"
+        default_value = "/home/ujhhgtg/.config/wkwt-release/remote-payload-production-secrets.json"
     )]
     local_secrets_file: Option<PathBuf>,
     #[arg(long, default_value = "stable")]
@@ -272,7 +272,7 @@ fn print_banner() {
     | |/ |/ /  __/ /| |/ / /_
     |__/|__/\___/_/ |_/_/\__/
 
-[WeKit] WeChat, now with superpowers
+[wkwt] WeChat, now with superpowers
 "#
     );
 }
@@ -316,17 +316,17 @@ pub(crate) fn workspace_root() -> PathBuf {
         }
         dir = dir
             .parent()
-            .unwrap_or_else(|| panic!("workspace root not found; run from inside the WeKit repo"))
+            .unwrap_or_else(|| panic!("workspace root not found; run from inside the wkwt repo"))
             .to_owned();
     }
 }
 
 fn native_crate_dir(root: &Path) -> PathBuf {
-    root.join("crates/wekit-native")
+    root.join("crates/wkwt-native")
 }
 
 fn zygisk_crate_dir(root: &Path) -> PathBuf {
-    root.join("crates/wekit-zygisk")
+    root.join("crates/wkwt-zygisk")
 }
 
 fn jni_libs_dir(root: &Path) -> PathBuf {
@@ -334,7 +334,7 @@ fn jni_libs_dir(root: &Path) -> PathBuf {
 }
 
 fn zygisk_dir(root: &Path) -> PathBuf {
-    root.join("wekit-zygisk")
+    root.join("wkwt-zygisk")
 }
 
 // ── ABI resolution ─────────────────────────────────────────────────────────────
@@ -476,8 +476,8 @@ fn configure_android_toolchain(command: &mut Command, root: &Path, spec: &AbiSpe
         .filter(|(key, _)| env::var_os(key).is_none()),
     );
     command
-        .env("WEKIT_ANDROID_NDK", pinned_ndk_dir(root, None)?)
-        .env("WEKIT_ANDROID_API", MIN_SDK.to_string());
+        .env("WKWT_ANDROID_NDK", pinned_ndk_dir(root, None)?)
+        .env("WKWT_ANDROID_API", MIN_SDK.to_string());
     Ok(())
 }
 
@@ -511,7 +511,7 @@ fn bootstrap_apk_path(local: bool, release_payload: bool) -> &'static str {
 fn embedded_payload_gradle_arg(local: bool, release_payload: bool) -> Option<String> {
     local.then(|| {
         format!(
-            "-Pwekit.embeddedPayloadBuildType={}",
+            "-Pwkwt.embeddedPayloadBuildType={}",
             if release_payload { "release" } else { "debug" }
         )
     })
@@ -646,7 +646,7 @@ enum OmvllMode {
 
 /// Resolve the separately provisioned O-MVLL toolchain used for the public loader.
 ///
-/// O-MVLL is coupled to the LLVM revision used by its NDK.  WeKit's Android build
+/// O-MVLL is coupled to the LLVM revision used by its NDK.  wkwt's Android build
 /// currently uses NDK r30, while released O-MVLL toolchains target r29, so silently
 /// passing the plugin to the project compiler would produce an unprotected or broken
 /// loader.  Release builds therefore require an explicit, complete r29 toolchain.
@@ -666,10 +666,10 @@ fn omvll_loader_config(root: &Path, mode: OmvllMode) -> Result<Option<OmvllLoade
             };
             if matches!(
                 name.trim(),
-                "WEKIT_OMVLL_PLUGIN"
-                    | "WEKIT_OMVLL_CONFIG"
-                    | "WEKIT_OMVLL_PYTHONPATH"
-                    | "WEKIT_OMVLL_NDK"
+                "WKWT_OMVLL_PLUGIN"
+                    | "WKWT_OMVLL_CONFIG"
+                    | "WKWT_OMVLL_PYTHONPATH"
+                    | "WKWT_OMVLL_NDK"
             ) {
                 configured.insert(
                     name.trim().to_owned(),
@@ -683,27 +683,27 @@ fn omvll_loader_config(root: &Path, mode: OmvllMode) -> Result<Option<OmvllLoade
             .map(PathBuf::from)
             .or_else(|| configured.get(name).map(PathBuf::from))
     };
-    let plugin = value("WEKIT_OMVLL_PLUGIN");
-    let config = value("WEKIT_OMVLL_CONFIG");
-    let python_path = value("WEKIT_OMVLL_PYTHONPATH");
-    let ndk = value("WEKIT_OMVLL_NDK");
+    let plugin = value("WKWT_OMVLL_PLUGIN");
+    let config = value("WKWT_OMVLL_CONFIG");
+    let python_path = value("WKWT_OMVLL_PYTHONPATH");
+    let ndk = value("WKWT_OMVLL_NDK");
     let any_configured =
         plugin.is_some() || config.is_some() || python_path.is_some() || ndk.is_some();
     if !required && !any_configured {
         return Ok(None);
     }
     let missing = [
-        ("WEKIT_OMVLL_PLUGIN", plugin.as_ref()),
-        ("WEKIT_OMVLL_CONFIG", config.as_ref()),
-        ("WEKIT_OMVLL_PYTHONPATH", python_path.as_ref()),
-        ("WEKIT_OMVLL_NDK", ndk.as_ref()),
+        ("WKWT_OMVLL_PLUGIN", plugin.as_ref()),
+        ("WKWT_OMVLL_CONFIG", config.as_ref()),
+        ("WKWT_OMVLL_PYTHONPATH", python_path.as_ref()),
+        ("WKWT_OMVLL_NDK", ndk.as_ref()),
     ]
     .into_iter()
     .filter_map(|(name, value)| value.is_none().then_some(name))
     .collect::<Vec<_>>();
     if !missing.is_empty() {
         bail!(
-            "O-MVLL is required for a release bootstrap loader; missing {}. Configure {} or set WEKIT_OMVLL_*",
+            "O-MVLL is required for a release bootstrap loader; missing {}. Configure {} or set WKWT_OMVLL_*",
             missing.join(", "),
             config_file.display()
         );
@@ -713,10 +713,10 @@ fn omvll_loader_config(root: &Path, mode: OmvllMode) -> Result<Option<OmvllLoade
     let python_path = python_path.unwrap();
     let ndk = ndk.unwrap();
     for (name, path) in [
-        ("WEKIT_OMVLL_PLUGIN", &plugin),
-        ("WEKIT_OMVLL_CONFIG", &config),
-        ("WEKIT_OMVLL_PYTHONPATH", &python_path),
-        ("WEKIT_OMVLL_NDK", &ndk),
+        ("WKWT_OMVLL_PLUGIN", &plugin),
+        ("WKWT_OMVLL_CONFIG", &config),
+        ("WKWT_OMVLL_PYTHONPATH", &python_path),
+        ("WKWT_OMVLL_NDK", &ndk),
     ] {
         if !path.exists() {
             bail!("{name} does not exist: {}", path.display());
@@ -728,13 +728,13 @@ fn omvll_loader_config(root: &Path, mode: OmvllMode) -> Result<Option<OmvllLoade
         .unwrap_or_default();
     if !version.starts_with("29.") {
         bail!(
-            "WEKIT_OMVLL_NDK must be an NDK r29 toolchain matching the pinned O-MVLL plugin, got {}",
+            "WKWT_OMVLL_NDK must be an NDK r29 toolchain matching the pinned O-MVLL plugin, got {}",
             ndk.display()
         );
     }
     let host = host_prebuilt_tag()?;
     let toolchain_bin = ndk.join("toolchains/llvm/prebuilt").join(host).join("bin");
-    let clang_bin = env::var_os("WEKIT_OMVLL_CLANG")
+    let clang_bin = env::var_os("WKWT_OMVLL_CLANG")
         .map(PathBuf::from)
         .unwrap_or_else(|| toolchain_bin.join(format!("aarch64-linux-android{MIN_SDK}-clang")));
     if !clang_bin.is_file() {
@@ -743,7 +743,7 @@ fn omvll_loader_config(root: &Path, mode: OmvllMode) -> Result<Option<OmvllLoade
             clang_bin.display()
         );
     }
-    let runtime_library_path = env::var_os("WEKIT_OMVLL_LD_LIBRARY_PATH")
+    let runtime_library_path = env::var_os("WKWT_OMVLL_LD_LIBRARY_PATH")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
             let root = toolchain_bin.parent().unwrap();
@@ -776,12 +776,12 @@ fn build_bootstrap_loader(root: &Path, abi_names: &[String], omvll_mode: OmvllMo
         .join("toolchains/llvm/prebuilt")
         .join(host_prebuilt_tag()?)
         .join("bin");
-    let source = root.join("bootstrap/src/main/cpp/wekit_loader.c");
+    let source = root.join("bootstrap/src/main/cpp/wkwt_loader.c");
     for abi in resolve_abis(abi_names)? {
         let destination = root
             .join("bootstrap/src/main/jniLibs")
             .join(abi.android_name)
-            .join("libwekit_loader.so");
+            .join("libwkwt_loader.so");
         fs::create_dir_all(destination.parent().unwrap())?;
         let temporary = destination.with_extension("so.part");
         let compiler = omvll
@@ -828,13 +828,13 @@ fn build_bootstrap_loader(root: &Path, abi_names: &[String], omvll_mode: OmvllMo
                 bail!("compile bootstrap memfd JNI failed with {}", output.status);
             }
             for marker in [
-                "WEKIT_OMVLL_SELECTED flatten_cfg loader_request",
-                "WEKIT_OMVLL_SELECTED flatten_cfg loader_decrypt_payload",
-                "WEKIT_OMVLL_SELECTED flatten_cfg loader_configuration",
-                "WEKIT_OMVLL_SELECTED arithmetic loader_request",
-                "WEKIT_OMVLL_SELECTED arithmetic loader_decrypt_payload",
-                "WEKIT_OMVLL_SELECTED arithmetic loader_configuration",
-                "WEKIT_OMVLL_SELECTED strings wekit_loader.c",
+                "WKWT_OMVLL_SELECTED flatten_cfg loader_request",
+                "WKWT_OMVLL_SELECTED flatten_cfg loader_decrypt_payload",
+                "WKWT_OMVLL_SELECTED flatten_cfg loader_configuration",
+                "WKWT_OMVLL_SELECTED arithmetic loader_request",
+                "WKWT_OMVLL_SELECTED arithmetic loader_decrypt_payload",
+                "WKWT_OMVLL_SELECTED arithmetic loader_configuration",
+                "WKWT_OMVLL_SELECTED strings wkwt_loader.c",
             ] {
                 if !stdout.contains(marker) && !stderr.contains(marker) {
                     bail!("O-MVLL compiler did not report required transform: {marker}");
@@ -967,9 +967,9 @@ fn task_build_native(abi_args: &[String]) -> Result<()> {
         let so_src = root
             .join("target")
             .join(spec.cargo_triple)
-            .join("release/libwekit_native.so");
+            .join("release/libwkwt_native.so");
         let so_dst_dir = jni_libs_dir(&root).join(spec.android_name);
-        let so_dst = so_dst_dir.join("libwekit_native.so");
+        let so_dst = so_dst_dir.join("libwkwt_native.so");
 
         fs::create_dir_all(&so_dst_dir)
             .with_context(|| format!("could not create {}", so_dst_dir.display()))?;
@@ -1150,7 +1150,7 @@ fn build_zygisk_native(root: &Path, abi_names: &[String], save_symbols: bool) ->
             let stage = symbols.join("files").join(abi.android_name);
             copy_if_changed(&source, &stage.join(&name))?;
             let commit = git_output(root, &["rev-parse", "--short=8", "HEAD"])?;
-            let archive = symbols.join(format!("WeKit-{commit}-{}-symbols.zip", abi.android_name));
+            let archive = symbols.join(format!("wkwt-{commit}-{}-symbols.zip", abi.android_name));
             write_zip_from_directory(&stage, &archive)?;
             println!("build(symbols): {}", archive.display());
         }
@@ -1168,8 +1168,8 @@ fn validate_module_apk(path: &Path) -> Result<()> {
         "customize.sh",
         "META-INF/com/google/android/update-binary",
         "META-INF/com/google/android/updater-script",
-        "lib/arm64-v8a/libwekit_zygisk.so",
-        "lib/arm64-v8a/libwekit_loader.so",
+        "lib/arm64-v8a/libwkwt_zygisk.so",
+        "lib/arm64-v8a/libwkwt_loader.so",
         "lib/arm64-v8a/libandroidx.graphics.path.so",
     ] {
         let mut entry = archive.by_name(name).with_context(|| {
@@ -1301,8 +1301,8 @@ fn install_zygisk_apk(
 ) -> Result<()> {
     let manager = validate_root_manager(manager)?;
     // The bytes are the signed APK; only the device-side extension changes.
-    let remote_zip = format!("/data/local/tmp/wekit-module-{}.zip", std::process::id());
-    let remote_script = "/data/local/tmp/install_wekit_zygisk.sh";
+    let remote_zip = format!("/data/local/tmp/wkwt-module-{}.zip", std::process::id());
+    let remote_script = "/data/local/tmp/install_wkwt_zygisk.sh";
     let script = zygisk_dir(root).join("scripts/install_module.sh");
     run_adb(
         root,
@@ -1486,11 +1486,11 @@ mod tests {
         assert!(local_release.local && local_release.release);
         assert_eq!(
             embedded_payload_gradle_arg(local.local, local.release).as_deref(),
-            Some("-Pwekit.embeddedPayloadBuildType=debug")
+            Some("-Pwkwt.embeddedPayloadBuildType=debug")
         );
         assert_eq!(
             embedded_payload_gradle_arg(local_release.local, local_release.release).as_deref(),
-            Some("-Pwekit.embeddedPayloadBuildType=release")
+            Some("-Pwkwt.embeddedPayloadBuildType=release")
         );
         assert!(Cli::try_parse_from(["xtask", "bootstrap", "build", "--release"]).is_err());
         assert!(

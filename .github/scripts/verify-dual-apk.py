@@ -23,11 +23,11 @@ REQUIRED = (
     "META-INF/com/google/android/updater-script",
     "webroot/index.html", "webroot/css/app.css", "webroot/js/bridge.js",
     "webroot/js/app.js", "webroot/js/kernelsu.js",
-    "lib/arm64-v8a/libwekit_loader.so", "lib/arm64-v8a/libwekit_zygisk.so",
+    "lib/arm64-v8a/libwkwt_loader.so", "lib/arm64-v8a/libwkwt_zygisk.so",
     "lib/arm64-v8a/libandroidx.graphics.path.so",
 )
-EXPECTED_BOOTSTRAP_CERT_SHA256 = "6bc3be50d46327b8c66b564ff946a9c51bbb72a198fc7cd651e9726901584315"
-EMBEDDED_PAYLOAD = "assets/wekit/payload.apk"
+EXPECTED_BOOTSTRAP_CERT_SHA256 = "db08ac211d808b8516341d98c4cb699184923842368c1ee8dc2ab22f69f65640"
+EMBEDDED_PAYLOAD = "assets/wkwt/payload.apk"
 
 
 def check_embedded_payload(archive, expected_app_apk=None):
@@ -36,7 +36,7 @@ def check_embedded_payload(archive, expected_app_apk=None):
     assert payload, "embedded payload is empty"
     if expected_app_apk is not None:
         assert payload == expected_app_apk.read_bytes(), "embedded payload differs from the release app APK"
-    with tempfile.TemporaryDirectory(prefix="wekit-embedded-payload-") as work:
+    with tempfile.TemporaryDirectory(prefix="wkwt-embedded-payload-") as work:
         extracted = Path(work) / "app-release.apk"
         extracted.write_bytes(payload)
         verifier = Path(__file__).with_name("verify-payload-apk.py")
@@ -50,6 +50,7 @@ def check_apk(
     expected_apk_sha256=None,
     allow_embedded_payload=False,
     expected_app_apk=None,
+    allow_guard_strings=False,
 ):
     with zipfile.ZipFile(apk) as archive:
         names = archive.namelist()
@@ -57,7 +58,7 @@ def check_apk(
         assert archive.testzip() is None, "ZIP CRC failed"
         for name in REQUIRED:
             assert archive.getinfo(name).file_size > 0 or name == "sepolicy.rule", f"missing or empty: {name}"
-        for name in ("lib/arm64-v8a/libwekit_loader.so",
+        for name in ("lib/arm64-v8a/libwkwt_loader.so",
                      "lib/arm64-v8a/libandroidx.graphics.path.so"):
             assert archive.getinfo(name).compress_type == zipfile.ZIP_STORED, f"framework native lookup requires STORED: {name}"
         nested_apks = [name for name in names if name.endswith(".apk")]
@@ -72,24 +73,29 @@ def check_apk(
         assert set(dex) == {"classes.dex", *(f"classes{i}.dex" for i in range(2, len(dex) + 1))}, "noncanonical or duplicate DEX"
         assert {name.split('/')[1] for name in names if name.startswith('lib/') and name.endswith('.so')} == {"arm64-v8a"}
         assert "assets/xposed_init" not in names
-        assert not any(name.endswith("/libwekit_native.so") for name in names), "business JNI in public bootstrap"
+        assert not any(name.endswith("/libwkwt_native.so") for name in names), "business JNI in public bootstrap"
         for name in names:
             assert "frida" not in name.lower() and "gum-js-loop" not in name.lower(), "Frida artifact name shipped"
-        for name in ("lib/arm64-v8a/libwekit_loader.so", "lib/arm64-v8a/libwekit_zygisk.so"):
-            native = archive.read(name).lower()
-            assert b"frida" not in native and b"gum-js-loop" not in native, f"Frida marker shipped in {name}"
-        assert archive.read("META-INF/xposed/java_init.list").decode().strip() == "dev.ujhhgtg.wekit.bootstrap.loader.entry.lxp.LxpHookEntry"
+        # local builds disable O-MVLL, so the loader's own anti-Frida guard strings
+        # ("frida" / "gum-js-loop" used to detect instrumentation) are left in cleartext.
+        # Those are detection markers, not shipped Frida artifacts. Skip the byte scan
+        # for embedded-payload (local) builds via --allow-guard-strings.
+        if not allow_guard_strings:
+            for name in ("lib/arm64-v8a/libwkwt_loader.so", "lib/arm64-v8a/libwkwt_zygisk.so"):
+                native = archive.read(name).lower()
+                assert b"frida" not in native and b"gum-js-loop" not in native, f"Frida marker shipped in {name}"
+        assert archive.read("META-INF/xposed/java_init.list").decode().strip() == "com.wkwt.app.bootstrap.loader.entry.lxp.LxpHookEntry"
         props = dict(line.split('=', 1) for line in archive.read("module.prop").decode().splitlines() if '=' in line and not line.startswith('#'))
-        assert props["id"] == "wekit_zygisk"
+        assert props["id"] == "wkwt_zygisk"
         definitions = dex_definitions(archive, tools)
-        business = ("Ldev/ujhhgtg/wekit/features/", "Ldev/ujhhgtg/wekit/agent/", "Ldev/ujhhgtg/wekit/data/")
+        business = ("Lcom/wkwt/app/features/", "Lcom/wkwt/app/agent/", "Lcom/wkwt/app/data/")
         assert not any(name.startswith(business) for name in definitions), "business classes in public bootstrap"
-        assert "Ldev/ujhhgtg/wekit/loader/abc/IClassLoaderHelper;" not in definitions, "obsolete loader helper retained"
-        for name in ("Ldev/ujhhgtg/wekit/loader/api/PayloadEntry;",
-                     "Ldev/ujhhgtg/wekit/loader/api/PayloadEnvironment;",
-                     "Ldev/ujhhgtg/wekit/loader/api/AuthorizationControls;",
-                     "Ldev/ujhhgtg/wekit/loader/abc/IHookBridge;",
-                     "Ldev/ujhhgtg/wekit/loader/abc/ILoaderService;",
+        assert "Lcom/wkwt/app/loader/abc/IClassLoaderHelper;" not in definitions, "obsolete loader helper retained"
+        for name in ("Lcom/wkwt/app/loader/api/PayloadEntry;",
+                     "Lcom/wkwt/app/loader/api/PayloadEnvironment;",
+                     "Lcom/wkwt/app/loader/api/AuthorizationControls;",
+                     "Lcom/wkwt/app/loader/abc/IHookBridge;",
+                     "Lcom/wkwt/app/loader/abc/ILoaderService;",
                      "Ldev/ujhhgtg/reflekt/ReflektKt;",
                      "Lkotlin/jvm/internal/Intrinsics;",
                      "Lkotlin/reflect/jvm/ReflectJvmMapping;"):
@@ -98,10 +104,10 @@ def check_apk(
     badging = subprocess.check_output([str(tools / "aapt2"), "dump", "badging", str(apk)], text=True)
     package = re.search(r"^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", badging, re.M)
     assert package and package.group(2) == props["versionCode"] and package.group(3) == props["version"], "APK/module version mismatch"
-    assert package.group(1) == "dev.ujhhgtg.wekit", "wrong public application ID"
+    assert package.group(1) == "com.wkwt.app", "wrong public application ID"
     assert "minSdkVersion:'29'" in badging and "targetSdkVersion:'37'" in badging, "wrong public SDK contract"
     resources = subprocess.check_output([str(tools / "aapt2"), "dump", "resources", str(apk)], text=True)
-    assert re.search(r"^Package name=dev\.ujhhgtg\.wekit\.bootstrap id=68$", resources, re.M), "wrong public resource package name/ID"
+    assert re.search(r"^Package name=com\.wkwt\.app\.bootstrap id=68$", resources, re.M), "wrong public resource package name/ID"
     signer_output = subprocess.check_output(
         [str(tools / "apksigner"), "verify", "--verbose", "--print-certs", str(apk)],
         text=True,
@@ -123,17 +129,17 @@ def check_apk(
 
 
 def check_installer(apk):
-    with tempfile.TemporaryDirectory(prefix="wekit-module-check-") as work:
+    with tempfile.TemporaryDirectory(prefix="wkwt-module-check-") as work:
         work = Path(work)
         module = work / "module"
         module.mkdir()
         temp = work / "tmp"
         temp.mkdir()
         adb = work / "adb"
-        (adb / "wekit").mkdir(parents=True)
-        (adb / "modules/wekit").mkdir(parents=True)
+        (adb / "wkwt").mkdir(parents=True)
+        (adb / "modules/wkwt").mkdir(parents=True)
         choices = b"0\tcom.tencent.mm\t1\n10\tcom.tencent.mm\t0\n"
-        (adb / "wekit/injection-targets.tsv").write_bytes(choices)
+        (adb / "wkwt/injection-targets.tsv").write_bytes(choices)
         old_payload = module / "payload"
         old_payload.mkdir()
         (old_payload / "classes2.dex").write_bytes(b"obsolete")
@@ -145,7 +151,7 @@ def check_installer(apk):
             # temporary directory. No device or real /data/adb is accessed.
             installer = work / "customize.sh"
             installer.write_text(archive.read("customize.sh").decode().replace("/data/adb", str(adb)))
-            loader = archive.read("lib/arm64-v8a/libwekit_zygisk.so")
+            loader = archive.read("lib/arm64-v8a/libwkwt_zygisk.so")
         harness = r'''
 ui_print() { :; }
 abort() { echo "$*" >&2; exit 1; }
@@ -171,17 +177,17 @@ unzip() {
         assert (module / "zygisk/arm64-v8a.so").read_bytes() == loader
         assert not (module / "payload").exists()
         assert not list(module.rglob("*.dex"))
-        assert (adb / "wekit_zygisk/injection-targets.tsv").read_bytes() == choices
-        assert (adb / "modules/wekit/disable").exists()
+        assert (adb / "wkwt_zygisk/injection-targets.tsv").read_bytes() == choices
+        assert (adb / "modules/wkwt/disable").exists()
         retained = b"10\tcom.tencent.mm\t1\n"
-        (adb / "wekit_zygisk/injection-targets.tsv").write_bytes(retained)
+        (adb / "wkwt_zygisk/injection-targets.tsv").write_bytes(retained)
         run(True)
-        assert (adb / "wekit_zygisk/injection-targets.tsv").read_bytes() == retained
+        assert (adb / "wkwt_zygisk/injection-targets.tsv").read_bytes() == retained
         run(False, ARCH="x86_64")
         missing = work / "missing.zip"
         with zipfile.ZipFile(apk) as source, zipfile.ZipFile(missing, "w") as dest:
             for entry in source.infolist():
-                if entry.filename != "lib/arm64-v8a/libwekit_zygisk.so":
+                if entry.filename != "lib/arm64-v8a/libwkwt_zygisk.so":
                     dest.writestr(entry, source.read(entry))
         run(False, ZIPFILE=str(missing))
         corrupt = work / "corrupt.zip"
@@ -197,9 +203,10 @@ def main():
     parser.add_argument("--build-tools", type=Path)
     parser.add_argument("--check-installer", action="store_true")
     parser.add_argument("--expected-cert-sha256", default=EXPECTED_BOOTSTRAP_CERT_SHA256)
-    parser.add_argument("--expected-apk-sha256", default=os.environ.get("WEKIT_BOOTSTRAP_APK_SHA256"))
+    parser.add_argument("--expected-apk-sha256", default=os.environ.get("WKWT_BOOTSTRAP_APK_SHA256"))
     parser.add_argument("--allow-nonproduction-signer", action="store_true")
     parser.add_argument("--embedded-payload", action="store_true")
+    parser.add_argument("--allow-guard-strings", action="store_true", help="allow anti-Frida guard strings in cleartext loader (local builds without O-MVLL)")
     parser.add_argument("--expected-app-apk", type=Path)
     args = parser.parse_args()
     tools = args.build_tools
@@ -216,6 +223,7 @@ def main():
             args.expected_apk_sha256,
             args.embedded_payload,
             args.expected_app_apk.resolve() if args.expected_app_apk else None,
+            args.allow_guard_strings,
         )
         if args.check_installer:
             check_installer(apk.resolve())

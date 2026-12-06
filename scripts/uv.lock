@@ -325,7 +325,7 @@ wheels = [
 ]
 
 [[package]]
-name = "wekit-scripts"
+name = "wkwt-scripts"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

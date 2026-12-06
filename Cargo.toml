@@ -1,8 +1,8 @@
 [workspace]
 members = [
-    "crates/wekit-native",
-    "crates/wekit-native-common",
-    "crates/wekit-zygisk",
+    "crates/wkwt-native",
+    "crates/wkwt-native-common",
+    "crates/wkwt-zygisk",
     "services/read-receipts",
     "xtask",
 ]
@@ -15,5 +15,5 @@ codegen-units = 1
 strip = true
 panic = "abort"
 
-[profile.release.package.wekit-zygisk]
+[profile.release.package.wkwt-zygisk]
 strip = "none"

@@ -32,7 +32,7 @@ abstract class PrepareEmbeddedPayloadTask : DefaultTask() {
         require(source.isFile && source.length() in 1..MAX_APK_SIZE) {
             "invalid embedded payload APK: $source"
         }
-        val destination = outputDir.get().asFile.resolve("wekit/payload.apk")
+        val destination = outputDir.get().asFile.resolve("wkwt/payload.apk")
         destination.parentFile.mkdirs()
         source.copyTo(destination, overwrite = true)
         check(destination.length() == source.length()) {

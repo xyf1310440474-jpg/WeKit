@@ -3,7 +3,7 @@
 ## Artifacts
 
 - All development artifacts (plans, specs, designs) are written, edited, and committed **only** in
-  `~/coding/wekit_dev/artifacts`, never inside this repo (those paths are gitignored here).
+  `~/coding/wkwt_dev/artifacts`, never inside this repo (those paths are gitignored here).
 
 ## Build
 
@@ -39,19 +39,19 @@
 ## Project Structure
 
 - `app/` — main Android module, entrypoints, hooks and UI
-- `crates/wekit-native/` — payload JNI library, Flutter native hooks and desktop Dex native support
-- `crates/wekit-zygisk/` — Zygisk loader and LSPlant ART hook integration
-- `crates/wekit-native-common/` — shared `memory`, `aarch64`, and `logging` modules for executable
+- `crates/wkwt-native/` — payload JNI library, Flutter native hooks and desktop Dex native support
+- `crates/wkwt-zygisk/` — Zygisk loader and LSPlant ART hook integration
+- `crates/wkwt-native-common/` — shared `memory`, `aarch64`, and `logging` modules for executable
   memory, ARM64 instruction relocation, and platform logging, used by both native libraries
   (the platform logger is configured by thin per-library forwarding modules)
-- `wekit-zygisk/` — uv tooling project and Zygisk documentation; the `build` dependency group
+- `wkwt-zygisk/` — uv tooling project and Zygisk documentation; the `build` dependency group
   supplies CMake/Ninja and the `test` group supplies Unicorn
 - `libs/common/annotation-scanner/` — KSP processors: source-subtype discovery for
   `BaseFeature`/`ExtensionPack` objects, the Feature → Feature reference scan
   (`GeneratedFeatureDependencies.DIRECT`), plus the `@AgentTool` scanner
 - `libs/common/bsh/` — submodule: forked BeanShell interpreter with snapshot serialization
   (`BshSnapshot`, `BshSnapshotHelper`); snapshots are encrypted AST bytes used by the WAuxiliary
-  Xposed module. `app/src/main/java/dev/ujhhgtg/wekit/utils/BshSnapshotDecompiler.kt` decompiles
+  Xposed module. `app/src/main/java/com/wkwt/app/utils/BshSnapshotDecompiler.kt` decompiles
   them back into Java-like source (AES key recovered from WAuxiliary's decompiled source)
 - `libs/common/reflekt/` — submodule: reflection utility library (`dev.ujhhgtg.reflekt`)
 - `libs/common/stubs/` — compileOnly stubs for WeChat and Android hidden classes
@@ -63,18 +63,18 @@
 
 ## Entry Points & Architecture
 
-- Xposed entry: `dev.ujhhgtg.wekit.loader.entry.lxp.LxpHookEntry` (libxposed 101 ~ 102)
+- Xposed entry: `com.wkwt.app.loader.entry.lxp.LxpHookEntry` (libxposed 101 ~ 102)
 - Unified flow: entry point → `ModuleLoader.init()` → (after `Application.onCreate`) `ModuleLoader.startup()` → `launch()` → `FeaturesLoader.loadFeatures()`
 - Feature objects inherit `BaseFeature` and declare `technicalId`/resource/category metadata as
   override properties; extension pack objects implement `ExtensionPack` with a required
   `displayOrder`. Both are auto-discovered by KSP from their source subtype at compile time.
 - Base classes: `SwitchFeature` (toggle), `ClickableFeature` (toggle + onClick), `ApiFeature`
   (always-on), `BaseFeature` (abstract base, do not use directly)
-- DEX analysis uses DexSQL queries plus the WeKit query matcher; DexKit has been removed, so
+- DEX analysis uses DexSQL queries plus the wkwt query matcher; DexKit has been removed, so
   every target lives behind a `BaseFeature` Dex delegate. Matcher and computed delegate blocks are
   MD5-hashed as the cache key (`GenerateMethodHashesTask`). The `dev.ujhhgtg:dexsql` library's
   Rust engine only executes read-only SQL — row selection and resolver-state classification are
-  WeKit responsibilities.
+  wkwt responsibilities.
 - If any started feature needs Dex resolution, no feature starts (in any process); the dialog
   resolves and restarts WeChat. Failures are persisted per resolver hash. A feature with
   `BaseFeature.errors` (own/transitive-dependency Dex state or `declaredErrors`) never starts
@@ -82,9 +82,9 @@
 - DEX-resolved targets DSL: `val methodTarget by dexMethod { ... }` / `val classTarget by dexClass { ... }` →
   `methodTarget.hookBefore { ... }`, `methodTarget.method`, `classTarget.clazz`
 - Extension scripts resolve DEX through the same query matcher: Python plugins use the
-  query-backed `wekit.dex` module (spec builders plus `find_methods`/`find_classes`/`find_fields`),
+  query-backed `wkwt.dex` module (spec builders plus `find_methods`/`find_classes`/`find_fields`),
   and BeanShell exposes `findClassList`/`findMemberList` as matcher-backed string searches. The old
-  DexKit-backed `wekit.dexkit` module was removed without a compatibility shim.
+  DexKit-backed `wkwt.dexkit` module was removed without a compatibility shim.
 - SQL query delegates use the matcher-shaped builder instead of a raw SQL string:
   `by dexMethod(sqlMethod { declaredClass = "..."; returnType = "void"; usingEqStrings("...") })`
   (also `sqlClass`/`sqlField`/`sqlConstructor`). The builder emits canonical DexSQL text; a
@@ -110,8 +110,8 @@
   resolve on demand.
 - UI: Jetpack Compose + Material 3; dialogs via `showComposeDialog` and `AlertDialogContent`;
   settings screens follow Material 3 UI Standards below
-- Storage: everything lives in the host's private `filesDir/wekit/`; the Room database
-  `WeKitDatabase` (`wekit.db`) holds preferences (`KvStore`), structured feature configs, and the
+- Storage: everything lives in the host's private `filesDir/wkwt/`; the Room database
+  `WkwtDatabase` (`wkwt.db`) holds preferences (`KvStore`), structured feature configs, and the
   Dex cache. Only Room schema migrations exist; pre-Room data (MMKV, JSON files, old
   external/private roots) is not imported.
 - Logging: via `WeLogger`
@@ -139,7 +139,7 @@
 - Desktop testing is expensive. Rerun only the affected supported APKs after changing `dexMethod`,
   `dexClass`, `dexField`, SQL queries/DSL expressions, or computed delegate logic; don't rerun a
   passed version for unrelated changes.
-- The desktop worker only loads DexSQL when `./x dex-test` can build the host `libwekit_native.so`;
+- The desktop worker only loads DexSQL when `./x dex-test` can build the host `libwkwt_native.so`;
   the task always runs the incremental host build before starting workers, so the library cannot
   be silently stale.
 - Before reporting a Dex resolver change complete, run the affected desktop tests, any relevant
@@ -169,7 +169,7 @@
   whose existence differs across supported versions. If a resolution should succeed on every
   supported version, don't set it — failure must be loud, not a silent no-op. Never turn
   exceptions or uncertain matches into expected failures to get a green report. Expected
-  failures carry no reason. The dexsql engine itself has no resolver-failure policy; WeKit
+  failures carry no reason. The dexsql engine itself has no resolver-failure policy; wkwt
   maps an empty SQL result to an expected failure only through this delegate-level flag.
 - Prefer structure-based compatibility over host-version checks. In resolution, probe one stable
   member that exists only on the newer path; if it yields zero results, it is an expected failure;
@@ -187,7 +187,7 @@
 
 ## Testing Strategy
 
-- Automated tests (and TDD) are allowed only for core logic that lives entirely in WeKit and does
+- Automated tests (and TDD) are allowed only for core logic that lives entirely in wkwt and does
   not depend on WeChat host classes, runtime state, UI, or behavior. Host hooks, reflection/matcher
   glue, and host UI are normally excluded.
 - Don't test logic that is easy to verify statically (constants, direct mappings, boolean
@@ -198,16 +198,16 @@
   readability, is reused, or isolates genuinely complex behavior.
 - Dex resolution is validated by `./x dex-test`; everything else is validated by manual testing in
   real WeChat on a device — desktop/Gradle tests never replace it.
-- Shared native core tests run with `cargo test -p wekit-native-common --lib`; Zygisk host tests
-  run with `cargo test -p wekit-zygisk --lib`. The ARM64 relocation suite runs from the repository
-  root with `uv run --locked --project wekit-zygisk --group test python crates/wekit-native-common/tests/arm64_relocation.py`.
-  It builds the `wekit-relocation-driver` Cargo binary once with the explicit `relocation-driver`
+- Shared native core tests run with `cargo test -p wkwt-native-common --lib`; Zygisk host tests
+  run with `cargo test -p wkwt-zygisk --lib`. The ARM64 relocation suite runs from the repository
+  root with `uv run --locked --project wkwt-zygisk --group test python crates/wkwt-native-common/tests/arm64_relocation.py`.
+  It builds the `wkwt-relocation-driver` Cargo binary once with the explicit `relocation-driver`
   feature before executing the generated code in Unicorn. These tests cover core logic, not
   Android cache coherency or real ART/WeChat compatibility.
 
 ## Key Conventions
 
-- Package namespace: `dev.ujhhgtg.wekit`
+- Package namespace: `com.wkwt.app`
 - `app` is an application module; don't use Kotlin `internal` in `app/src/main` (it provides no
   boundary) — use the default `public`.
 - Min SDK 29, target SDK 37, compile SDK 37
@@ -224,21 +224,21 @@
   `thisObject.reflekt().firstField { ... }` or `.getField(name, true)`, not hand-rolled
   `getDeclaredField`/`getMethod` traversal.
 - **NEVER use `Path.of` or `Files.writeString`** (unavailable on older supported API levels).
-  Use `dev.ujhhgtg.wekit.utils.fs.asPath` from `utils/fs/PathUtils.kt` (e.g. `pathString.asPath`,
+  Use `com.wkwt.app.utils.fs.asPath` from `utils/fs/PathUtils.kt` (e.g. `pathString.asPath`,
   `base.asPath.resolve(child)`) and `kotlin.io.path.writeText`.
 - No excessive defensiveness. When types/presence are known to hold, use direct casts and `!!`
   (`thisObject as Activity`, `args[0] as View`), not `as?`, `args.getOrNull(0)`, `?:`, `?.` guards:
   wrong code must throw loudly into `HookUtils`' or the code's own exception handler instead of
   being silently swallowed. Genuinely reasonable guards stay.
-- You are NOT familiar with `reflekt`, the DexSQL schema/DSL, or the WeKit query matcher. Read
+- You are NOT familiar with `reflekt`, the DexSQL schema/DSL, or the wkwt query matcher. Read
   their code (`dex/dsl/` here, the `dev.ujhhgtg:dexsql` sources/matcher/sql, and the dexsql-rs
   repo's schema/tools) before using them; don't hallucinate APIs.
-- In Compose, `LocalContext` is always the platform context and is never localized by WeKit. Use
+- In Compose, `LocalContext` is always the platform context and is never localized by wkwt. Use
   standard Compose resource APIs for composable text and `LocalLocalizedContext` only for
-  imperative WeKit resource reads; mixed platform/resource operations read both. Use
+  imperative wkwt resource reads; mixed platform/resource operations read both. Use
   `LocalActivity.current` for Activity-only APIs, and never add AndroidX owner forwarding to
   `LocaleProvider`.
-- Outside Compose, read WeKit resources only through `i18n/LocalizedResources.kt`:
+- Outside Compose, read wkwt resources only through `i18n/LocalizedResources.kt`:
   `localizedString` / `Context.localizedString` for strings and `localizedQuantity` /
   `Context.localizedQuantity` for plurals. Don't add per-feature wrappers such as
   `localizedChatString` and don't call `LocalizedContextFactory` directly (`LocaleProvider` is the
@@ -247,8 +247,8 @@
 ## Material 3 UI Standards
 
 Design reference: `~/coding/InstallerX-Revived` — when unsure how a settings page should look or
-behave, read its `app/src/main/java/com/rosan/installer/ui/page/main/widget/setting/`. WeKit's
-ported widget family lives in `app/src/main/java/dev/ujhhgtg/wekit/ui/content/m3/`.
+behave, read its `app/src/main/java/com/rosan/installer/ui/page/main/widget/setting/`. wkwt's
+ported widget family lives in `app/src/main/java/com/wkwt/app/ui/content/m3/`.
 
 ### Layout
 
@@ -278,8 +278,8 @@ Prefer these over raw Compose controls:
 
 ## Naming Conventions
 
-- 群聊: WeChat: chatroom; WeKit: group/群组
-- 朋友圈: WeChat: sns; WeKit: moment
+- 群聊: WeChat: chatroom; wkwt: group/群组
+- 朋友圈: WeChat: sns; wkwt: moment
 
 ## Context you need
 

@@ -10,7 +10,7 @@ import tempfile
 def dex_definitions(archive, tools):
     definitions = Counter()
     descriptor = re.compile(rb"^\s*Class descriptor\s*:\s*'([^']+)'[\r\n]*$")
-    with tempfile.TemporaryDirectory(prefix="wekit-dex-check-") as directory:
+    with tempfile.TemporaryDirectory(prefix="wkwt-dex-check-") as directory:
         for entry in archive.namelist():
             if not re.fullmatch(r"classes(?:\d+)?\.dex", entry):
                 continue

@@ -1,9 +1,9 @@
-# WeKit Python runtime container
+# wkwt Python runtime container
 
 This is an independently built, APK-shaped extension container. It is not an
-installable application and is mounted by WeKit's `PythonRuntimeLoader`. The build
+installable application and is mounted by wkwt's `PythonRuntimeLoader`. The build
 reads its AGP, Gradle, JDK, SDK, Chaquopy, Python, NDK and ABI versions from
-WeKit's root version catalog. The first supported runtime is Python 3.13 on
+wkwt's root version catalog. The first supported runtime is Python 3.13 on
 arm64-v8a.
 
 The API AAR is compile-only and is supplied by `xtask extensions pack` from a
@@ -14,9 +14,9 @@ container cannot be installed as an application. The loader-neutral
 `RuntimeEntrypoint` Kotlin object loads the manifest-ordered native libraries
 before resolving the Chaquopy backend.
 
-The runtime ships a small hand-written `wekit.dex` module (spec builder helpers plus
+The runtime ships a small hand-written `wkwt.dex` module (spec builder helpers plus
 immutable result dataclasses) instead of generated DexKit bindings. Specs are
-executed by WeKit's query matcher through the standalone matcher session; there is
+executed by wkwt's query matcher through the standalone matcher session; there is
 no DexKit AAR-derived code generation path.
 
 Runtime Python dependencies, including HTTPX2 and its HTTP/2, Brotli, Zstandard

@@ -20,34 +20,34 @@ val commitTimestamp = providers.exec {
     workingDir(rootProject.layout.projectDirectory)
     commandLine("git", "log", "-1", "--format=%ct", "HEAD")
 }.standardOutput.asText.map { it.trim().toLong() * 1000L }
-val embeddedPayloadBuildType = providers.gradleProperty("wekit.embeddedPayloadBuildType").orElse("debug")
+val embeddedPayloadBuildType = providers.gradleProperty("wkwt.embeddedPayloadBuildType").orElse("debug")
 var foundKeystore = false
 
 android {
-    namespace = "dev.ujhhgtg.wekit.bootstrap"
+    namespace = "com.wkwt.app.bootstrap"
     compileSdk { version = release(libs.versions.compileSdk.get().toInt()) {
         minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
     } }
     ndkVersion = libs.versions.ndk.get()
     defaultConfig {
-        applicationId = "dev.ujhhgtg.wekit"
+        applicationId = "com.wkwt.app"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        buildConfigField("String", "TAG", "\"WeKit\"")
+        buildConfigField("String", "TAG", "\"wkwt\"")
         // noinspection ChromeOsAbiSupport
         ndk { abiFilters += "arm64-v8a" }
     }
 
     @Suppress("LocalVariableName")
     signingConfigs {
-        val _storeFile = System.getenv("WEKIT_KEYSTORE_FILE")
-            ?: runCatching { project.property("WEKIT_KEYSTORE_FILE") }.getOrNull() as? String?
-        val _storePassword = System.getenv("WEKIT_KEYSTORE_PASSWORD")
-            ?: runCatching { project.property("WEKIT_KEYSTORE_PASSWORD") }.getOrNull() as? String?
-        val _keyAlias = System.getenv("WEKIT_KEY_ALIAS")
-            ?: runCatching { project.property("WEKIT_KEY_ALIAS") }.getOrNull() as? String?
-        val _keyPassword = System.getenv("WEKIT_KEY_PASSWORD")
-            ?: runCatching { project.property("WEKIT_KEY_PASSWORD") }.getOrNull() as? String?
+        val _storeFile = System.getenv("WKWT_KEYSTORE_FILE")
+            ?: runCatching { project.property("WKWT_KEYSTORE_FILE") }.getOrNull() as? String?
+        val _storePassword = System.getenv("WKWT_KEYSTORE_PASSWORD")
+            ?: runCatching { project.property("WKWT_KEYSTORE_PASSWORD") }.getOrNull() as? String?
+        val _keyAlias = System.getenv("WKWT_KEY_ALIAS")
+            ?: runCatching { project.property("WKWT_KEY_ALIAS") }.getOrNull() as? String?
+        val _keyPassword = System.getenv("WKWT_KEY_PASSWORD")
+            ?: runCatching { project.property("WKWT_KEY_PASSWORD") }.getOrNull() as? String?
 
         if (_storeFile != null && _storePassword != null && _keyAlias != null && _keyPassword != null) {
             create("release") {
@@ -94,7 +94,7 @@ android {
     }
     androidResources {
         additionalParameters += listOf("--allow-reserved-package-id", "--package-id", "0x68",
-            "--rename-resources-package", "dev.ujhhgtg.wekit.bootstrap")
+            "--rename-resources-package", "com.wkwt.app.bootstrap")
     }
 }
 
@@ -105,7 +105,7 @@ androidComponents {
         val payloadBuildType = if (embeddedPayload) {
             embeddedPayloadBuildType.get().also {
                 require(it == "debug" || it == "release") {
-                    "wekit.embeddedPayloadBuildType must be debug or release"
+                    "wkwt.embeddedPayloadBuildType must be debug or release"
                 }
             }
         } else null
@@ -127,7 +127,7 @@ androidComponents {
             "generate${variant.name.replaceFirstChar { it.uppercase() }}ZygiskResources"
         ) {
             description = "Generate Zygisk module resources"
-            templateDir.set(rootProject.layout.projectDirectory.dir("wekit-zygisk/template"))
+            templateDir.set(rootProject.layout.projectDirectory.dir("wkwt-zygisk/template"))
             versionCode.set(variant.outputs.single().versionCode)
             versionName.set(variant.outputs.single().versionName)
             variantName.set(variant.name)

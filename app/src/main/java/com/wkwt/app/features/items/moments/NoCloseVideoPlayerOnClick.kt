@@ -1,0 +1,70 @@
+package com.wkwt.app.features.items.moments
+
+import android.app.Activity
+import android.view.MotionEvent
+import android.view.View
+import dev.ujhhgtg.reflekt.reflekt
+import com.wkwt.app.R
+import com.wkwt.app.dex.dsl.dexField
+import com.wkwt.app.dex.dsl.dexMethod
+import com.wkwt.app.features.core.FeatureCategoryIds
+import com.wkwt.app.features.core.SwitchFeature
+
+object NoCloseVideoPlayerOnClick : SwitchFeature() {
+    override val technicalId = "单击不关闭视频播放器"
+    override val nameRes = R.string.feature_no_close_video_player_on_click_name
+    override val categoryIds = listOf(FeatureCategoryIds.MOMENTS)
+    override val descriptionRes = R.string.feature_no_close_video_player_on_click_description
+
+    override fun onEnable() {
+        methodVideoOnTouchListenerOnTouch.hookBefore {
+            // Skip the host's closing gesture detector while preserving View long-click handling.
+            result = false
+            val event = args[1] as MotionEvent
+            if (event.actionMasked != MotionEvent.ACTION_UP) return@hookBefore
+
+            val activity =
+                thisObject!!
+                    .reflekt()
+                    .firstField { type = "com.tencent.mm.plugin.sns.ui.SnsOnlineVideoActivity" }
+                    .get() as Activity
+            val seekBarController = fieldSeekBarController.field.get(activity)!!
+
+            // The legacy controller has no expandable control bar.
+            val expandableSeekBar =
+                (seekBarController.reflekt().firstFieldOrNull {
+                        type = "com.tencent.mm.pluginsdk.ui.seekbar.ExpandableHeroSeekBarView"
+                    } ?: return@hookBefore)
+                    .get()!!
+            val toggleBtn = expandableSeekBar.reflekt().invokeMethod("getExpandBarBtn") as View
+            toggleBtn.performClick()
+        }
+    }
+
+    private val fieldSeekBarController by dexField {
+        declaredClass {
+            className = "com.tencent.mm.plugin.sns.ui.SnsOnlineVideoActivity"
+        }
+        type {
+            method {
+                returnType = "void"
+                paramTypes(
+                    "android.app.Activity",
+                    "android.view.ViewStub",
+                    "com.tencent.mm.plugin.sns.ui.OnlineVideoView",
+                    null,
+                )
+            }
+        }
+    }
+
+    private val methodVideoOnTouchListenerOnTouch by dexMethod {
+        searchPackages("com.tencent.mm.plugin.sns.ui")
+        name = "onTouch"
+        usingEqStrings(
+            "com/tencent/mm/plugin/sns/ui/SnsOnlineVideoActivity\$5",
+            "android/view/View\$OnTouchListener",
+            "onTouch",
+        )
+    }
+}

@@ -7,7 +7,7 @@ plugins {
 }
 
 configure<LibraryExtension> {
-    namespace = "dev.ujhhgtg.wekit.loader.api"
+    namespace = "com.wkwt.app.loader.api"
     compileSdk = libs.versions.compileSdk.get().toInt()
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()

@@ -11,9 +11,9 @@ from functools import lru_cache
 import omvll
 
 
-class WeKitLoaderConfig(omvll.ObfuscationConfig):
+class WkwtLoaderConfig(omvll.ObfuscationConfig):
     _protected = {
-        "runtime_guard", "archive_is_signed_wekit", "valid_apk_path", "append_body",
+        "runtime_guard", "archive_is_signed_wkwt", "valid_apk_path", "append_body",
         "verify_pins", "loader_create", "loader_seal", "loader_verify_bootstrap", "loader_request",
         "loader_decrypt_payload", "loader_configuration",
     }
@@ -21,13 +21,13 @@ class WeKitLoaderConfig(omvll.ObfuscationConfig):
     def flatten_cfg(self, module, function):
         selected = function.name in self._protected
         if selected:
-            print("WEKIT_OMVLL_SELECTED flatten_cfg " + function.name, flush=True)
+            print("WKWT_OMVLL_SELECTED flatten_cfg " + function.name, flush=True)
         return selected
 
     def obfuscate_arithmetic(self, module, function):
         selected = function.name in self._protected
         if selected:
-            print("WEKIT_OMVLL_SELECTED arithmetic " + function.name, flush=True)
+            print("WKWT_OMVLL_SELECTED arithmetic " + function.name, flush=True)
         return omvll.ArithmeticOpt(2) if selected else False
 
     def obfuscate_string(self, module, function, value):
@@ -35,7 +35,7 @@ class WeKitLoaderConfig(omvll.ObfuscationConfig):
             c not in (9, 10, 13) and not 32 <= c < 127 for c in value
         ):
             return False
-        print("WEKIT_OMVLL_SELECTED strings wekit_loader.c", flush=True)
+        print("WKWT_OMVLL_SELECTED strings wkwt_loader.c", flush=True)
         return omvll.StringEncOptLocal()
 
     def anti_hooking(self, module, function):
@@ -44,4 +44,4 @@ class WeKitLoaderConfig(omvll.ObfuscationConfig):
 
 @lru_cache(maxsize=1)
 def omvll_get_config():
-    return WeKitLoaderConfig()
+    return WkwtLoaderConfig()

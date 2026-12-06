@@ -71,8 +71,8 @@ export async function ciSession(env: Env, req: Request): Promise<Response> {
     subject = `${env.CI_REPOSITORY_OWNER_ID}:${env.CI_REPOSITORY_ID}`;
   const token = await new SignJWT({ sha: payload.sha, runId: payload.run_id })
     .setProtectedHeader({ alg: "HS256", typ: "JWT" })
-    .setIssuer("wekit-ci")
-    .setAudience("wekit-publication")
+    .setIssuer("wkwt-ci")
+    .setAudience("wkwt-publication")
     .setSubject(subject)
     .setIssuedAt()
     .setExpirationTime(Math.floor(expiresAt / 1000))
@@ -84,8 +84,8 @@ async function authenticateCi(env: Env, req: Request): Promise<CiSession> {
     bearer(req),
     unb64(env.CI_SESSION_SECRET, 32),
     {
-      issuer: "wekit-ci",
-      audience: "wekit-publication",
+      issuer: "wkwt-ci",
+      audience: "wkwt-publication",
       algorithms: ["HS256"],
     },
   );
@@ -140,7 +140,7 @@ export async function validateManifest(
   if (!spki) fail(403, "RELEASE_SIGNATURE", "发行签名 keyId 不受信任");
   const clear = unb64(envelope.manifest);
   if (clear.length > LIMITS.manifest) fail(413, "INVALID_MANIFEST", "清单过大");
-  const prefix = utf8("WEKIT-RELEASE-V1\0"),
+  const prefix = utf8("WKWT-RELEASE-V1\0"),
     signed = new Uint8Array(prefix.length + clear.length);
   signed.set(prefix);
   signed.set(clear, prefix.length);
@@ -226,7 +226,7 @@ export async function createPublication(
         await unwrap(
           env,
           JSON.parse(old.content_key_wrapped_json) as Wrapped,
-          `WEKIT-CONTENT-KEY-V1\n${v.payloadId}\n`,
+          `WKWT-CONTENT-KEY-V1\n${v.payloadId}\n`,
         ),
       )
     )
@@ -239,7 +239,7 @@ export async function createPublication(
   const key = await wrap(
       env,
       unb64(v.contentKey, 32),
-      `WEKIT-CONTENT-KEY-V1\n${v.payloadId}\n`,
+      `WKWT-CONTENT-KEY-V1\n${v.payloadId}\n`,
     ),
     r2Key = `payloads/${v.payloadId}.bin`,
     upload = await env.PAYLOADS.createMultipartUpload(r2Key);

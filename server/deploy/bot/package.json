@@ -1,1 +1,1 @@
-{"name":"wekit-remote-bot-deployment","private":true,"type":"module","scripts":{"build":"node ../build.mjs bot"}}
+{"name":"wkwt-remote-bot-deployment","private":true,"type":"module","scripts":{"build":"node ../build.mjs bot"}}
